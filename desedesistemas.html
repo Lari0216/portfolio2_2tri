@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenvolvimento de Sistemas | Portfólio Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Abertura: TV ligando (1ª visita) ou troca de canal (outras páginas); lembra se o VHS está desligado -->
+    <script>
+        (function () {
+            var h = document.documentElement, vhs = true, viu = false;
+            try { vhs = localStorage.getItem("vhs") !== "off"; } catch (e) {}
+            if (!vhs) h.classList.add("sem-vhs");
+            if (!vhs || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            try { viu = sessionStorage.getItem("tv-ligada") === "sim"; sessionStorage.setItem("tv-ligada", "sim"); } catch (e) {}
+            var c = viu ? "tv-canal" : "tv-ligando";
+            h.classList.add(c);
+            setTimeout(function () { h.classList.remove(c); }, viu ? 700 : 1800);
+        })();
+    </script>
+</head>
+<body>
+
+
+    <header class="topo">
+        <a class="logo" href="index.html#inicio" aria-label="Voltar para a capa">
+            <span class="logo-rec" aria-hidden="true"></span>
+            <span>Larissa<em>·</em>Portfólio</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-toggle-barras" aria-hidden="true"></span>
+            <span class="sr-only">Abrir menu</span>
+        </button>
+        <nav id="menu-principal" class="menu" aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#sobre-mim">Sobre mim</a></li>
+                <li><a href="index.html#grade">Grade curricular</a></li>
+                <li><a href="index.html#atividades-extras">Atividades extras</a></li>
+                <li><a href="index.html#portfolios-anteriores">Portfólios anteriores</a></li>
+                <li><a href="index.html#curriculo" class="menu-destaque">Currículo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="cabecalho-materia" class="hero-materia">
+            <div class="hero-materia-conteudo">
+                <a class="voltar" href="index.html#grade">◂ Voltar à grade</a>
+                <p class="hero-materia-canal">Curso Técnico · 05</p>
+                <h1>Desenvolvimento de Sistemas</h1>
+                <p>[Breve descrição sobre a disciplina de Desenvolvimento de Sistemas, seus objetivos e aprendizados no curso técnico.]</p>
+            </div>
+        </section>
+
+        <nav class="navegacao-trimestres">
+            <button class="btn-trimestre" id="btn-tri-2">2º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-3">3º Trimestre</button>
+        </nav>
+
+        <!-- 2º TRIMESTRE -->
+        <section id="trimestre-2" class="secao-trimestre">
+            <h2>2º Trimestre</h2>
+            
+            <div class="container-atividades">
+                <article class="atividade-item" id="des-01">
+                    <h3>01. Desafio BP Promotora</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">React</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">Gateway De Pagamento</span>
+                    </div>
+                    <div class="atividade-embed">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHTccmuM5c/HPVbRE4Bb8mXmVwUCRjKow/view?embed"
+                            title="Apresentação do Desafio BP"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade, em grupo, consistiu no desenvolvimento de um gateway de pagamento, utilizando Node.js, React e SQLite, simulando um sistema real de pagamentos.</p>
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Pude desenvolver minhas habilidades de programação, trabalhar em equipe e aprender mais sobre o funcionamento de um sistema de pagamentos.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <ul>
+                                <li><strong>H1:</strong> Reconhecer requisitos de qualidade, integridade, usabilidade e segurança da informação.</li>
+                                <li><strong>H4:</strong> Selecionar linguagem de programação de acordo com os requisitos.</li>
+                                <li><strong>H6:</strong> Aplicar linguagem de programação por meio de APIs, bibliotecas e frameworks na construção de rotinas de software.</li>
+                            </ul>
+                        </div>
+                        <p class="link-projeto">
+                            Para acessar o projeto, <a href="https://github.com/caetanorocha1113/bp-desafio.git" target="_blank" rel="noopener noreferrer">clique aqui</a>.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="trimestre-3" class="secao-trimestre">
+            <h2>3º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item" id="des-02">
+                    <h3>01. Hackathon: British &amp; Business</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Hackathon</span>
+                        <span class="tag">Inovação</span>
+                        <span class="tag">Comunicação</span>
+                        <span class="tag">Televisão</span>
+                    </div>
+                    <div class="atividade-embed">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHaJSZi0_M/3G_fZEtHD3Q8ICoJ1kW25g/view?embed"
+                            title="Equipe British Business - 5W2H"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Participei de um hackathon voltado à inovação e à comunicação, cujo desafio consistia em desenvolver soluções para aproximar os interesses e hábitos de consumo de conteúdo dos jovens às marcas e empresas interessadas em patrocinar programas televisivos sobre tecnologia e inovação. A experiência envolveu criatividade, pesquisa, trabalho em equipe e desenvolvimento de propostas estratégicas.</p>
+                        <a href="https://www.canva.com/design/DAHaJSZi0_M/3G_fZEtHD3Q8ICoJ1kW25g/view?utm_content=DAHaJSZi0_M&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar EquipeBritish.BusinessCanva_5W2H no Canva</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-assinatura">Larissa Amorim Kussler</p>
+            <p class="rodape-osd">Fim da transmissão</p>
+            <ul class="redes" aria-label="Redes e contato">
+                <li><a class="rede" href="https://github.com/Lari0216" target="_blank" rel="noopener" aria-label="GitHub" data-rotulo="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></li>
+                <li><a class="rede" href="https://www.linkedin.com/in/larissa-amorim-kussler-7534a0365" target="_blank" rel="noopener" aria-label="LinkedIn" data-rotulo="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+                <li><a class="rede" href="mailto:larissa.amorim0216@gmail.com" aria-label="Enviar e-mail" data-rotulo="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></li>
+                <li><a class="rede" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Currículo" data-rotulo="Currículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg></a></li>
+            </ul>
+        </div>
+        <p class="rodape-copyright">&copy; 2026 Larissa Amorim Kussler · Feito com HTML, CSS e JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

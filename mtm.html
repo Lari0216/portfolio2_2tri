@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática e suas Tecnologias | Portfólio Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Abertura: TV ligando (1ª visita) ou troca de canal (outras páginas); lembra se o VHS está desligado -->
+    <script>
+        (function () {
+            var h = document.documentElement, vhs = true, viu = false;
+            try { vhs = localStorage.getItem("vhs") !== "off"; } catch (e) {}
+            if (!vhs) h.classList.add("sem-vhs");
+            if (!vhs || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            try { viu = sessionStorage.getItem("tv-ligada") === "sim"; sessionStorage.setItem("tv-ligada", "sim"); } catch (e) {}
+            var c = viu ? "tv-canal" : "tv-ligando";
+            h.classList.add(c);
+            setTimeout(function () { h.classList.remove(c); }, viu ? 700 : 1800);
+        })();
+    </script>
+</head>
+<body>
+
+
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header class="topo">
+        <a class="logo" href="index.html#inicio" aria-label="Voltar para a capa">
+            <span class="logo-rec" aria-hidden="true"></span>
+            <span>Larissa<em>·</em>Portfólio</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-toggle-barras" aria-hidden="true"></span>
+            <span class="sr-only">Abrir menu</span>
+        </button>
+        <nav id="menu-principal" class="menu" aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#sobre-mim">Sobre mim</a></li>
+                <li><a href="index.html#grade">Grade curricular</a></li>
+                <li><a href="index.html#atividades-extras">Atividades extras</a></li>
+                <li><a href="index.html#portfolios-anteriores">Portfólios anteriores</a></li>
+                <li><a href="index.html#curriculo" class="menu-destaque">Currículo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- TÍTULO DA PÁGINA (CABEÇALHO DA MATÉRIA) -->
+        <section id="cabecalho-materia" class="hero-materia">
+            <div class="hero-materia-conteudo">
+                <a class="voltar" href="index.html#grade">◂ Voltar à grade</a>
+                <p class="hero-materia-canal">Ensino Médio · 02</p>
+                <h1>Matemática e suas Tecnologias</h1>
+                <p>[Breve descrição genérica sobre a área de Matemática e suas Tecnologias, englobando seus principais objetivos de aprendizagem e competências desenvolvidas ao longo do curso.]</p>
+            </div>
+        </section>
+
+        <!-- NAVEGAÇÃO DOS TRIMESTRES -->
+        <nav class="trimestres-nav">
+            <button class="btn-trimestre" id="btn-tri-1">1º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-2">2º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-3">3º Trimestre</button>
+        </nav>
+
+        <!-- 1º TRIMESTRE -->
+        <section id="trimestre-1" class="secao-trimestre">
+            <h2>1º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item" id="mat1">
+                    <h3>01. AV1 - Atividade Quebrando a Banca</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Probabilidade</span>
+                        <span class="tag">Cinema</span>
+                    </div>
+
+                    <div class="documento-embed">
+                        <iframe src="https://docs.google.com/document/d/1m0BmSYT66c8BIOGpiRSSJU8yu3Nghmt3DJORyzQna-A/preview" title="Atividade Quebrando a Banca" loading="lazy"></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Esta atividade utiliza o filme Quebrando a Banca como ponto de partida para explorar as aplicações práticas da Matemática. Por meio de um questionário reflexivo, os alunos analisarão o enredo e as motivações dos personagens, identificarão estratégias de probabilidade e contagem de cartas utilizadas no filme, e exercitarão a criatividade ao propor um roteiro cinematográfico fundamentado em conceitos matemáticos.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C5:</strong> Aplicar o pensamento probabilístico para quantificar e fazer previsões em situações aplicadas a diferentes áreas do conhecimento e da vida cotidiana.</p>
+                            <p><strong>H30:</strong> Identificar dados, regularidades e relações numa situação que envolva o raciocínio combinatório, utilizando os processos de contagem.</p>
+                            <p><strong>H31:</strong> Reconhecer fenômenos e eventos de caráter aleatório, compreendendo o significado e a importância da probabilidade como meio de prever resultados.</p>
+                        </div>
+                        <a href="https://docs.google.com/document/d/1m0BmSYT66c8BIOGpiRSSJU8yu3Nghmt3DJORyzQna-A/view" class="link-arquivo" target="_blank" rel="noopener">Abrir Atividade no Google Docs</a>
+                    </div>
+                </article>
+
+                <article class="atividade-item" id="mat2">
+                    <h3>02. AV2 - Jogo StarWars</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Gamificação</span>
+                        <span class="tag">Análise Combinatória</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe src="https://www.canva.com/design/DAHHq2I-uX4/P__BXht6Fycf4WfJD792Vg/view?embed" title="Jogo StarWars de análise combinatória e probabilidade" loading="lazy" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Nesta atividade prática e colaborativa, os alunos deverão desenvolver um jogo original aplicando os conceitos estudados em sala de aula, Análise Combinatória e Teoria da Probabilidade. Meu grupo criou War-StarWars, integrando mecânicas de estratégia com cálculos matemáticos reais.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C5:</strong> Aplicar o pensamento probabilístico para quantificar e fazer previsões em situações aplicadas a diferentes áreas do conhecimento e da vida cotidiana.</p>
+                            <p><strong>H30:</strong> Identificar dados, regularidades e relações numa situação que envolva o raciocínio combinatório, utilizando os processos de contagem.</p>
+                            <p><strong>H31:</strong> Reconhecer fenômenos e eventos de caráter aleatório, compreendendo o significado e a importância da probabilidade como meio de prever resultados.</p>
+                        </div>
+                        <a href="https://www.canva.com/design/DAHHq2I-uX4/P__BXht6Fycf4WfJD792Vg/view" class="link-arquivo" target="_blank" rel="noopener">Visualizar Apresentação do Jogo no Canva</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2º TRIMESTRE -->
+        <section id="trimestre-2" class="secao-trimestre">
+            <h2>2º Trimestre</h2>
+            
+            <div class="container-atividades">
+                
+                <!-- AV1 - APRESENTAÇÃO ESTATÍSTICA (Adicionada aqui) -->
+                <article class="atividade-item">
+                    <h3>AV1 - Apresentação Estatística: Vídeo Manifesto</h3>
+                    <div class="atividade-embed">
+                        <iframe loading="lazy"
+                            src="https://www.canva.com/design/DAHNoBGaAek/cz6AzZsSSKXPUffwrXp9aA/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu em realizar uma pesquisa estatística sobre os hábitos dos estudantes, utilizando coleta de dados, tabelas, gráficos e cálculos como média, moda, mediana, desvio padrão e variância.</p>
+                        
+                        <p class="descricao"><strong>Crítica pessoal:</strong> Pude praticar a análise e interpretação de dados, além de melhorar minha capacidade de trabalhar com estatística em uma situação real.</p>
+                        
+                        <p class="info-extra">
+                            <strong>Habilidades Desenvolvidas:</strong><br>
+                            • <strong>H27:</strong> Compreender informações estatísticas provenientes de naturezas distintas (social, econômica, política ou científica) e formular juízos com base nessas informações.<br>
+                            • <strong>H28:</strong> Calcular medidas de tendência central e de dispersão de um conjunto de dados para aplicá-las e analisá-las em situações diversas no contexto das ciências, das tecnologias, das atividades pessoais e profissionais.<br>
+                            • <strong>H29:</strong> Construir tabelas e gráficos com recursos tecnológicos que permitam simplificar cálculos, facilitar a leitura e a compreensão das informações, para análise da realidade.
+                        </p>
+                        
+                        <a href="https://www.canva.com/design/DAHNoBGaAek/cz6AzZsSSKXPUffwrXp9aA/view?utm_content=DAHNoBGaAek&utm_campaign=designshare&utm_medium=embeds&utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar AV1 - Detetive de Dados MTM no Canva</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 3º TRIMESTRE -->
+        <section id="trimestre-3" class="secao-trimestre">
+            <h2>3º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item">
+                    <h3>Ciclo Trigonométrico</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Trigonometria</span>
+                        <span class="tag">Material Interativo</span>
+                        <span class="tag">Matemática</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHan4Hdb40/iexe0b7b65eqp1jA4Gs39g/view?embed"
+                            title="Ciclo Trigonométrico"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade, realizada em equipe, consistiu no desenvolvimento de um Ciclo Trigonométrico Interativo para auxiliar no ensino da matemática. O projeto envolveu o planejamento, a construção de um protótipo de papelão, a realização de testes e a montagem da versão final em MDF, utilizando engrenagens e ponteiros móveis para representar ângulos, quadrantes, graus, radianos e as funções trigonométricas.</p>
+
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> A atividade me proporcionou uma experiência prática de aplicação dos conceitos matemáticos, além de desenvolver habilidades como criatividade, organização e trabalho em equipe. Também permitiu compreender a importância de transformar conteúdos teóricos em materiais interativos, tornando o aprendizado mais visual e acessível para outros estudantes.</p>
+
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C2:</strong> Reconhecer e utilizar a linguagem algébrica e suas representações como a linguagem das ciências, necessária para expressar a relação entre grandezas e criar modelos descritivos, permitindo conexões da matemática com fenômenos, sistemas naturais e tecnológicos.</p>
+                            <p><strong>H5:</strong> Ler e interpretar diferentes linguagens e representações envolvendo variações de grandezas.</p>
+                            <p><strong>H16:</strong> Compreender e construir modelos que correspondem a fenômenos periódicos.</p>
+                        </div>
+
+                        <a href="https://www.canva.com/design/DAHan4Hdb40/iexe0b7b65eqp1jA4Gs39g/view?utm_content=DAHan4Hdb40&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar Ciclo Trigonométrico no Canva</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-assinatura">Larissa Amorim Kussler</p>
+            <p class="rodape-osd">Fim da transmissão</p>
+            <ul class="redes" aria-label="Redes e contato">
+                <li><a class="rede" href="https://github.com/Lari0216" target="_blank" rel="noopener" aria-label="GitHub" data-rotulo="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></li>
+                <li><a class="rede" href="https://www.linkedin.com/in/larissa-amorim-kussler-7534a0365" target="_blank" rel="noopener" aria-label="LinkedIn" data-rotulo="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+                <li><a class="rede" href="mailto:larissa.amorim0216@gmail.com" aria-label="Enviar e-mail" data-rotulo="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></li>
+                <li><a class="rede" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Currículo" data-rotulo="Currículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg></a></li>
+            </ul>
+        </div>
+        <p class="rodape-copyright">&copy; 2026 Larissa Amorim Kussler · Feito com HTML, CSS e JavaScript</p>
+    </footer>
+
+    <!-- Arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

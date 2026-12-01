@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciências da Natureza | Portfólio Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Abertura: TV ligando (1ª visita) ou troca de canal (outras páginas); lembra se o VHS está desligado -->
+    <script>
+        (function () {
+            var h = document.documentElement, vhs = true, viu = false;
+            try { vhs = localStorage.getItem("vhs") !== "off"; } catch (e) {}
+            if (!vhs) h.classList.add("sem-vhs");
+            if (!vhs || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            try { viu = sessionStorage.getItem("tv-ligada") === "sim"; sessionStorage.setItem("tv-ligada", "sim"); } catch (e) {}
+            var c = viu ? "tv-canal" : "tv-ligando";
+            h.classList.add(c);
+            setTimeout(function () { h.classList.remove(c); }, viu ? 700 : 1800);
+        })();
+    </script>
+</head>
+<body>
+
+
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header class="topo">
+        <a class="logo" href="index.html#inicio" aria-label="Voltar para a capa">
+            <span class="logo-rec" aria-hidden="true"></span>
+            <span>Larissa<em>·</em>Portfólio</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-toggle-barras" aria-hidden="true"></span>
+            <span class="sr-only">Abrir menu</span>
+        </button>
+        <nav id="menu-principal" class="menu" aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#sobre-mim">Sobre mim</a></li>
+                <li><a href="index.html#grade">Grade curricular</a></li>
+                <li><a href="index.html#atividades-extras">Atividades extras</a></li>
+                <li><a href="index.html#portfolios-anteriores">Portfólios anteriores</a></li>
+                <li><a href="index.html#curriculo" class="menu-destaque">Currículo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- TÍTULO DA PÁGINA (CABEÇALHO DA MATÉRIA) -->
+        <section id="cabecalho-materia" class="hero-materia">
+            <div class="hero-materia-conteudo">
+                <a class="voltar" href="index.html#grade">◂ Voltar à grade</a>
+                <p class="hero-materia-canal">Ensino Médio · 04</p>
+                <h1>Ciências da Natureza</h1>
+                <p>Espaço dedicado a documentar projetos, atividades e aprendizados em Biologia, Física e Química, explorando os fenômenos naturais, a vida e as tecnologias sustentáveis.</p>
+            </div>
+        </section>
+
+        <!-- NAVEGAÇÃO DOS TRIMESTRES -->
+        <nav class="trimestres-nav">
+            <button class="btn-trimestre" id="btn-tri-1">1º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-2">2º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-3">3º Trimestre</button>
+        </nav>
+
+        <!-- 1º TRIMESTRE -->
+        <section id="trimestre-1" class="secao-trimestre">
+            <h2>1º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item" id="nat1">
+                    <h3>01. Combustão e a Dependência Energética</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Química</span>
+                        <span class="tag">Energia</span>
+                        <span class="tag">Sustentabilidade</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe src="https://www.canva.com/design/DAHE8hNJVcQ/xuWPmiQMAqVdrltf6kQhvQ/view?embed" title="Apresentação sobre combustão e dependência energética" loading="lazy" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Nesta atividade, meu grupo investigou por que ainda somos tão dependentes dos combustíveis fósseis. Analisamos a química por trás do rendimento da gasolina, diesel e etanol, comparando o "poder calorífico" de cada um. No fim, discutimos como a economia e o custo-benefício acabam pesando mais do que a ciência ambiental na hora da escolha final.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C1</strong> - Compreender as ciências naturais e as tecnologias como construções humanas associadas à cultura dos povos e suas visões de mundo.</p>
+                            <p><strong>H1</strong> - Interpretar informações apresentadas em diferentes linguagens usadas nas Ciências.</p>
+                            <p><strong>C2</strong> - Aplicar os conceitos fundamentais e estruturas procedimentais das Ciências da Natureza.</p>
+                            <p><strong>H9</strong> - Explicar os conceitos de energia, matéria, vida e transformação.</p>
+                            <p><strong>H11</strong> - Empregar procedimentos e práticas de observação, levantamento de hipótese e experimentação.</p>
+                        </div>
+                        <a href="https://www.canva.com/design/DAHE8hNJVcQ/xuWPmiQMAqVdrltf6kQhvQ/view" class="link-arquivo" target="_blank" rel="noopener">Visualizar Apresentação no Canva</a>
+                    </div>
+                </article>
+
+                <article class="atividade-item" id="nat2">
+                    <h3>02. Meme Evolucionismo</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Biologia</span>
+                        <span class="tag">Evolução</span>
+                        <span class="tag">Ciência</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe src="https://www.canva.com/design/DAHCU9S7Cvk/FPilG8sAVEKvGPEjI4BCmw/view?embed" title="Meme sobre evolucionismo" loading="lazy" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Nesta atividade, em duplas, criamos um meme sobre as teorias do evolucionismo, focando nas ideias de Darwin, Lamarck ou no Neodarwinismo. Fizemos um texto explicativo para detalhar a "piada". Para isso, precisei justificar o meme aplicando corretamente os conceitos biológicos e históricos que aprendi em sala de aula, mostrando que é possível unir o rigor da ciência a uma linguagem digital e acessível.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C3</strong> - Determinar os impactos das ações humanas nos ambientes, identificando suas causas e propondo soluções para a sua redução.</p>
+                            <p><strong>H15</strong> - Comparar propostas de intervenção ambiental aplicando conhecimentos científicos e tecnológicos.</p>
+                            <p><strong>H18</strong> - Identificar situações de risco ambiental na cidade onde reside.</p>
+                        </div>
+                        <a href="https://www.canva.com/design/DAHCU9S7Cvk/FPilG8sAVEKvGPEjI4BCmw/view" class="link-arquivo" target="_blank" rel="noopener">Visualizar Meme no Canva</a>
+                    </div>
+                </article>
+
+                <article class="atividade-item" id="nat3">
+                    <h3>03. Disputa de Eletricidade</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Física</span>
+                        <span class="tag">Eletricidade</span>
+                        <span class="tag">Relatório</span>
+                    </div>
+
+                    <div class="documento-embed">
+                        <iframe src="https://docs.google.com/document/d/1kTzDalGOP2b6cBOh3IGQY-Co7-52qUpF9-9EhVZSupU/preview" title="Relatório sobre disputa de eletricidade" loading="lazy"></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Realizei este relatório para compreender melhor sobre a disputa por eletricidade. Um experimento foi feito em sala de aula e a partir dele criei o relatório onde explico o que aconteceu.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C1, C2</strong> - Construções humanas e aplicação de conceitos e estruturas procedimentais das Ciências da Natureza.</p>
+                            <p><strong>H1, H11, H12</strong> - Interpretar informações, empregar práticas de observação/coleta de dados e relacionar informações para construir modelos.</p>
+                            <p><strong>H7, H9</strong> - Compreender ramos da Química e explicar os conceitos de energia e transformação de matéria.</p>
+                        </div>
+                        <a href="https://docs.google.com/document/d/1kTzDalGOP2b6cBOh3IGQY-Co7-52qUpF9-9EhVZSupU/view" class="link-arquivo" target="_blank" rel="noopener">Abrir Relatório no Google Docs</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2º TRIMESTRE -->
+        <section id="trimestre-2" class="secao-trimestre">
+            <h2>2º Trimestre</h2>
+            
+            <div class="container-atividades">
+                
+                <!-- ATIVIDADE 1 - MURAL INTERATIVO -->
+                <article class="atividade-item">
+                    <div class="atividade-embed">
+                        <iframe src="https://www.canva.com/design/DAHTO-ucovs/yNz7e_4fU50idc_y59zCkA/view?embed" title="Mural Interativo: Meio Ambiente e Saúde" loading="lazy" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <h3>Mural Interativo: Meio Ambiente e Saúde</h3>
+                        
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na criação de um mural interativo sobre a relação entre meio ambiente e saúde, abordando poluição, epidemiologia, saúde pública e tratamento de água e esgoto.</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Pude aprender mais sobre a relação entre meio ambiente e saúde, além de praticar pesquisa, organização e trabalho em equipe.</p>
+                        
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong><br>
+                            <ul>
+                                <li><strong>C2:</strong> Aplicar os conceitos fundamentais e estruturas procedimentais das Ciências da Natureza na explicação de fenômenos cotidianos, bem como dominar processos e práticas da investigação científica.</li>
+                                <li><strong>H11:</strong> Empregar procedimentos e práticas de observação, coleta de dados e conclusões para resolução de problemas relacionados às Ciências da Natureza.</li>
+                                <li><strong>C3:</strong> Determinar os impactos das ações humanas nos ambientes, identificando suas causas e propondo soluções para a sua redução.</li>
+                                <li><strong>H15:</strong> Comparar propostas de intervenção ambiental aplicando conhecimentos científicos e tecnológicos, observando os riscos e benefícios de sua implementação.</li>
+                                <li><strong>H18:</strong> Identificar situações de risco ambiental na cidade onde reside.</li>
+                                <li><strong>C4:</strong> Compreender o funcionamento dos organismos vivos em geral e o ser humano em especial, considerando suas relações com o ambiente em que vivem, abordando aspectos físicos e socioculturais.</li>
+                                <li><strong>H23:</strong> Formular propostas de alcance individual ou coletivo, utilizando como critérios a preservação e a promoção da saúde individual e coletiva.</li>
+                            </ul>
+                        </div>
+
+                        <a href="https://www.canva.com/design/DAHTO-ucovs/yNz7e_4fU50idc_y59zCkA/view" class="link-arquivo" target="_blank" rel="noopener">Visualizar Mural no Canva</a>
+                    </div>
+                </article>
+
+                <!-- ATIVIDADE 2 - SEMINÁRIO ESTEQUIOMETRIA -->
+                <article class="atividade-item">
+                    <h3>Seminário sobre Estequiometria na Indústria</h3>
+                    <div class="atividade-embed">
+                        <iframe loading="lazy"
+                            src="https://www.canva.com/design/DAHNSroYS9w/qss_ZcUwbdT_1t5MJp44Zg/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu em pesquisar a aplicação da estequiometria na produção de biodiesel, relacionando Química, energia sustentável, matérias-primas renováveis e impactos ambientais.</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Pude compreender melhor como a estequiometria é aplicada na indústria e aprender sobre alternativas mais sustentáveis para a produção de energia.</p>
+                        
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong><br>
+                            <ul>
+                                <li><strong>C2:</strong> Aplicar os conceitos fundamentais e estruturas procedimentais das Ciências da Natureza na explicação de fenômenos cotidianos, bem como dominar processos e práticas da investigação científica.</li>
+                                <li><strong>H6:</strong> Compreender os conceitos relacionados à Física em seus diferentes ramos: Astronomia, Mecânica, Acústica, Óptica, Termologia, Calorimetria, Ondulatória, Eletricidade, Magnetismo e Física Moderna e Nuclear.</li>
+                                <li><strong>H7:</strong> Compreender os conceitos relacionados à Química nos seus diferentes ramos: Físico-química, Química orgânica e Química Geral.</li>
+                                <li><strong>H9:</strong> Explicar os conceitos de energia, matéria, vida e transformação para explicar fenômenos naturais e procedimentos tecnológicos.</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="https://www.canva.com/design/DAHNSroYS9w/qss_ZcUwbdT_1t5MJp44Zg/view?utm_content=DAHNSroYS9w&utm_campaign=designshare&utm_medium=embeds&utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar Produção de Biodiesel no Canva</a>
+                    </div>
+                </article>
+
+                <!-- ATIVIDADE 3 - CARTILHA ELETRICIDADE -->
+                <article class="atividade-item">
+                    <div class="atividade-embed cartilha-embed">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHTNZELjR4/vlfgZo52d58j3Nj2XWHwzQ/view?embed"
+                            title="Cartilha Eletricidade e o Corpo Humano"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+                    
+                    <div class="conteudo-atividade">
+                        <h3>Cartilha Eletricidade e o Corpo Humano</h3>
+                        
+                        <p class="descricao"><strong>Sobre a atividade:</strong> [Breve descrição sobre como foi feita a cartilha].</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> [Sua crítica pessoal sobre o que achou da atividade e o que aprendeu].</p>
+                        
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong><br>
+                            <ul>
+                                <li><strong>C1:</strong> Compreender as ciências naturais e as tecnologias como construções humanas associadas à cultura dos povos e suas visões de mundo.</li>
+                                <li><strong>H3:</strong> Inferir significado de termos técnico-científicos em textos de instrumentação ou de divulgação científica.</li>
+                                <li><strong>H4:</strong> Identificar, em textos, diagramas, gráficos, imagens e tabelas, informações relevantes para compreender um fenômeno ou conceito relacionado às Ciências da Natureza.</li>
+                                <li><strong>C2:</strong> Aplicar os conceitos fundamentais e estruturas procedimentais das Ciências da Natureza na explicação de fenômenos cotidianos, bem como dominar processos e práticas da investigação científica.</li>
+                                <li><strong>H12:</strong> Relacionar informações para construir modelos em ciência e tecnologia.</li>
+                                <li><strong>C4:</strong> Compreender o funcionamento dos organismos vivos em geral e o ser humano em especial, considerando suas relações com o ambiente em que vivem, abordando aspectos físicos e socioculturais.</li>
+                                <li><strong>H23:</strong> Formular propostas de alcance individual ou coletivo, utilizando como critérios a preservação e a promoção da saúde individual e coletiva.</li>
+                            </ul>
+                        </div>
+                        <a href="https://www.canva.com/design/DAHTNZELjR4/vlfgZo52d58j3Nj2XWHwzQ/view" class="link-arquivo" target="_blank" rel="noopener">Visualizar Cartilha no Canva</a>
+                    </div>
+                </article>
+
+                <!-- ATIVIDADE 4 - EXPERIMENTO ELETROQUÍMICA -->
+                <article class="atividade-item">
+                    <h3>Experimento Eletroquímica (Pilha de Limão)</h3>
+                    
+                    <!-- Incorporação do YouTube (Estética sem bordas arredondadas) -->
+                    <div class="atividade-embed">
+                        <iframe 
+                            src="https://www.youtube.com/embed/T1QXvbmBFsk" 
+                            title="Experimento Eletroquímica" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na montagem e gravação de um experimento com uma pilha caseira de limões, analisando seu funcionamento e os processos de oxidação e redução. Utilizamos 3 limões para conseguir acender o LED.</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Pude colocar em prática os conceitos de eletroquímica e compreender melhor como uma reação química pode gerar energia elétrica.</p>
+                        
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong><br>
+                            <ul>
+                                <li><strong>C2:</strong> Aplicar os conceitos fundamentais e estruturas procedimentais das Ciências da Natureza na explicação de fenômenos cotidianos, bem como dominar processos e práticas da investigação científica.</li>
+                                <li><strong>H7:</strong> Compreender os conceitos relacionados à Química nos seus diferentes ramos: Fisico-química, Química orgânica e Química Geral.</li>
+                                <li><strong>H9:</strong> Explicar os conceitos de energia, matéria, vida e transformação para explicar fenômenos naturais e procedimentos tecnológicos.</li>
+                                <li><strong>H11:</strong> Empregar procedimentos e práticas de observação, levantamento de hipótese, experimentação, coleta de dados e conclusões para resolução de problemas relacionados às Ciências da Natureza.</li>
+                            </ul>
+                        </div>
+                        
+                        <a href="https://youtu.be/T1QXvbmBFsk" class="link-arquivo" target="_blank" rel="noopener">Assistir no YouTube</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 3º TRIMESTRE -->
+        <section id="trimestre-3" class="secao-trimestre">
+            <h2>3º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item">
+                    <h3>INFOGRÁFICO MAGNETISMO NO MUNDO REAL</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Física</span>
+                        <span class="tag">Magnetismo</span>
+                        <span class="tag">Tecnologia</span>
+                    </div>
+
+                    <div class="atividade-embed atividade-embed-vertical">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHYFEEVUv0/EbLdm10Awny3_FalS3uAKQ/view?embed"
+                            title="INFOGRÁFICO MAGNETISMO NO MUNDO REAL"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade, realizada em dupla, abordou o magnetismo no cotidiano, utilizando o micro-ondas como exemplo de aplicação tecnológica. Por meio de um infográfico, foram pesquisados seu funcionamento, a relação com os campos magnéticos e a participação da corrente elétrica, além dos cientistas relacionados aos princípios estudados.</p>
+
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> A atividade me ajudou a compreender melhor como os conceitos de física estão presentes em tecnologias do nosso dia a dia, tornando o conteúdo mais prático e interessante por meio da pesquisa e da elaboração do infográfico.</p>
+
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>C5:</strong> Determinar as características das tecnologias associadas às Ciências da Natureza aplicadas em diferentes serviços ou contextos produtivos: indústria, manufatura, agricultura, agroindústria e extrativismo.</p>
+                            <p><strong>H26:</strong> Utilizar manuais para conhecer os processos de instalação e operação de diferentes equipamentos.</p>
+                            <p><strong>H27:</strong> Executar testes de controle para a comparação de serviços, materiais e produtos, utilizando parâmetros como custo, eficiência, empregabilidade, efeito colateral, riscos e benefícios.</p>
+                            <p><strong>H28:</strong> Reconhecer e utilizar nomenclatura e códigos científicos e tecnológicos para caracterizar materiais, substâncias e processos.</p>
+                        </div>
+
+                        <a href="https://www.canva.com/design/DAHYFEEVUv0/EbLdm10Awny3_FalS3uAKQ/view?utm_content=DAHYFEEVUv0&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar INFOGRÁFICO MAGNETISMO NO MUNDO REAL no Canva</a>
+                    </div>
+                </article>
+
+                <article class="atividade-item">
+                    <h3>E-Book Natureza</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Química Orgânica</span>
+                        <span class="tag">Óleos Essenciais</span>
+                        <span class="tag">E-book</span>
+                    </div>
+
+                    <div class="atividade-embed atividade-embed-retrato">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHWlClKlWc/ZLldwGaQmNxGkv3R3gvPOg/view?embed"
+                            title="E-Book Natureza"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na realização de um experimento de extração de óleos essenciais por meio da destilação por arraste a vapor, utilizando material vegetal para observar o processo de obtenção de substâncias voláteis. Durante a prática, foram analisadas as características do material antes e depois da destilação, além dos resultados obtidos. Paralelamente, foi desenvolvido um e-book científico sobre a planta escolhida e seu óleo essencial, abordando sua origem, composição química, propriedades, aplicações e métodos de extração.</p>
+
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> A atividade proporcionou uma experiência prática de aplicação dos conceitos de Química Orgânica, permitindo compreender melhor como os compostos presentes nas plantas podem ser extraídos e utilizados em diferentes produtos. A elaboração do e-book também contribuiu para aprofundar a pesquisa científica, organizar informações e relacionar os conhecimentos teóricos com os resultados experimentais.</p>
+
+                        <a href="https://www.canva.com/design/DAHWlClKlWc/ZLldwGaQmNxGkv3R3gvPOg/view?utm_content=DAHWlClKlWc&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar E-Book Natureza no Canva</a>
+                    </div>
+                </article>
+
+                <article class="atividade-item">
+                    <h3>Ciclos Bioquímicos</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Biologia</span>
+                        <span class="tag">Ciclos Bioquímicos</span>
+                        <span class="tag">Meio Ambiente</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe
+                            loading="lazy"
+                            src="https://www.canva.com/design/DAHTY6YZuGM/8ZCHypHlNjo8oT3bynVG1A/view?embed"
+                            title="Ciclos Bioquímicos"
+                            allowfullscreen
+                            allow="fullscreen">
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na elaboração de um infográfico sobre um cenário de desequilíbrio ambiental, relacionando os impactos das ações humanas aos ciclos biogeoquímicos. A pesquisa abordou os ciclos afetados, as causas do desequilíbrio, suas consequências ambientais e possíveis soluções, incluindo ações sustentáveis e a busca por casos reais semelhantes.</p>
+
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> A atividade contribuiu para ampliar minha compreensão sobre a importância dos ciclos biogeoquímicos para o equilíbrio ambiental e como as atividades humanas podem interferir nesses processos. A elaboração do infográfico também permitiu organizar e apresentar as informações de maneira visual e objetiva, além de refletir sobre a importância de práticas sustentáveis.</p>
+
+                        <a href="https://www.canva.com/design/DAHTY6YZuGM/8ZCHypHlNjo8oT3bynVG1A/view?utm_content=DAHTY6YZuGM&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" class="link-arquivo" target="_blank" rel="noopener">Visualizar Ciclos Bioquímicos no Canva</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-assinatura">Larissa Amorim Kussler</p>
+            <p class="rodape-osd">Fim da transmissão</p>
+            <ul class="redes" aria-label="Redes e contato">
+                <li><a class="rede" href="https://github.com/Lari0216" target="_blank" rel="noopener" aria-label="GitHub" data-rotulo="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></li>
+                <li><a class="rede" href="https://www.linkedin.com/in/larissa-amorim-kussler-7534a0365" target="_blank" rel="noopener" aria-label="LinkedIn" data-rotulo="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+                <li><a class="rede" href="mailto:larissa.amorim0216@gmail.com" aria-label="Enviar e-mail" data-rotulo="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></li>
+                <li><a class="rede" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Currículo" data-rotulo="Currículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg></a></li>
+            </ul>
+        </div>
+        <p class="rodape-copyright">&copy; 2026 Larissa Amorim Kussler · Feito com HTML, CSS e JavaScript</p>
+    </footer>
+
+    <!-- Arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

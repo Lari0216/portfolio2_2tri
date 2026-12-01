@@ -1,0 +1,2 @@
+Coloque aqui as imagens dos certificados (ex.: olimpiada-literatura.jpg).
+Depois troque o espaço "Certificado em breve" no index.html pelo bloco <a class="certificado-imagem">...</a> indicado no comentário da aba de certificados.

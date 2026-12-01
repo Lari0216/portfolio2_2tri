@@ -1,0 +1,2057 @@
+/* =========================================================
+   PORTFÓLIO ESCOLAR · TV DE TUBO / ANOS 80
+   Cores:  Butter Yellow #FFEDA8  ·  Aubergine Gleam #301728
+   Fonte:  Bookmania / Bookman JF (se instaladas ou via Adobe Fonts)
+           -> Fraunces (Google Fonts) como alternativa gratuita
+   ========================================================= */
+
+/* Fraunces: serifada de traço macio, parente da Bookman.
+   VT323: usada SÓ nos letreiros de videocassete da capa (PLAY, data).
+   Tem Bookmania no Adobe Fonts? Cole o <link> do kit no <head>. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=VT323&display=swap');
+
+/* ==========================================
+   VARIÁVEIS
+   ========================================== */
+:root {
+    --butter: #FFEDA8;
+    --aubergine: #301728;
+
+    --aubergine-escuro: #1E0D18;
+    --aubergine-claro: #44213A;
+    --aubergine-borda: #5A3150;
+    --butter-suave: rgba(255, 237, 168, 0.82);
+    --butter-fraco: rgba(255, 237, 168, 0.6);
+    --butter-linha: rgba(255, 237, 168, 0.2);
+    --butter-linha-forte: rgba(255, 237, 168, 0.45);
+
+    /* Sangramento de cor da imagem de TV */
+    --vhs-vermelho: rgba(255, 60, 85, 0.62);
+    --vhs-azul: rgba(60, 150, 255, 0.62);
+    --brilho: rgba(255, 237, 168, 0.48);
+    --rec: #FF4A5C;
+
+    --fonte-titulo: "bookmania", "Bookman JF", "Fraunces", "Bookman Old Style", "URW Bookman", Georgia, serif;
+    --fonte-texto: "bookmania", "Bookman JF", "Fraunces", "Bookman Old Style", Georgia, serif;
+    --fonte-osd: "VT323", "Courier New", monospace;
+
+    --largura: 1120px;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --altura-topo: 64px;
+
+    --rapido: 140ms;
+    --medio: 240ms;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ==========================================
+   RESET
+   ========================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    background-color: #050104;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--altura-topo) + 16px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--aubergine);
+    background-image: radial-gradient(ellipse 120% 70% at 50% 0%, var(--aubergine-claro) 0%, var(--aubergine) 45%, var(--aubergine-escuro) 100%);
+    background-repeat: no-repeat;
+    color: var(--butter);
+    font-family: var(--fonte-texto);
+    font-size: 1.0625rem;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img,
+iframe {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+::selection {
+    background: var(--butter);
+    color: var(--aubergine);
+}
+
+:focus-visible {
+    outline: 2px solid var(--butter);
+    outline-offset: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Rótulo em versalete (menus, botões e etiquetas) */
+.menu a,
+.btn,
+.tag,
+.btn-trimestre,
+.secao-rotulo,
+.link-arquivo,
+.link-projeto a,
+.perfil-infos h3,
+.info-extra > strong:first-child,
+.voltar,
+.hero-materia-canal,
+.rodape-osd,
+.vhs-botao {
+    font-family: var(--fonte-texto);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   CAMADAS DA TELA DE TUBO (paradas, sem tremidas)
+   ========================================== */
+
+/* Linhas de varredura + vinheta */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(to bottom,
+            rgba(0, 0, 0, 0) 0px,
+            rgba(0, 0, 0, 0) 1px,
+            rgba(10, 2, 8, 0.32) 2px,
+            rgba(10, 2, 8, 0) 3px),
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 52%, rgba(6, 1, 5, 0.72) 100%);
+}
+
+/* Grão de fita (parado) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9001;
+    pointer-events: none;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.93 0 0 0 0 0.66 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Grade de fósforo RGB + moldura de tubo (cantos arredondados e borda escura) */
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9002;
+    pointer-events: none;
+    border-radius: 26px / 22px;
+    background: repeating-linear-gradient(90deg,
+        rgba(255, 60, 90, 0.055) 0 1px,
+        rgba(255, 237, 168, 0.025) 1px 2px,
+        rgba(60, 150, 255, 0.055) 2px 3px);
+    box-shadow:
+        0 0 0 60px #050104,
+        inset 0 0 0 1px rgba(255, 237, 168, 0.05),
+        inset 0 0 120px rgba(0, 0, 0, 0.55);
+}
+
+/* Sangramento de cor sutil no texto */
+main p,
+main li,
+main h3,
+main a,
+main button,
+.topo a,
+.rodape p {
+    text-shadow:
+        -0.9px 0 rgba(255, 60, 85, 0.38),
+        0.9px 0 rgba(60, 150, 255, 0.34),
+        0 0 8px rgba(255, 237, 168, 0.16);
+}
+
+/* Títulos de fósforo: letras de tubo com brilho (referência anos 80) */
+.fosforo,
+.secao-cabecalho h2,
+.hero-materia h1,
+.capa-sobrenome {
+    color: var(--butter);
+    background: repeating-linear-gradient(90deg,
+        #FFE9C4 0 1px,
+        #FFF7D6 1px 2px,
+        #E4F2FF 2px 3px,
+        rgba(255, 237, 168, 0.72) 3px 4px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* folga para a perna do g/p/q e para a ponta do itálico não ficarem sem cor */
+    padding: 0 0.12em 0.2em 0.04em;
+    margin: 0 -0.12em -0.2em -0.04em;
+    filter:
+        drop-shadow(-2.5px 0 var(--vhs-vermelho))
+        drop-shadow(2.5px 0 var(--vhs-azul))
+        drop-shadow(0 0 16px var(--brilho));
+}
+
+/* Listras horizontais ao lado dos títulos (marca dos anos 80) */
+.listras {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: clamp(64px, 12vw, 150px);
+    height: 0.62em;
+    background: repeating-linear-gradient(to bottom, var(--butter) 0 13%, rgba(0, 0, 0, 0) 13% 22%);
+    filter: drop-shadow(0 0 8px var(--brilho));
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: var(--altura-topo);
+    padding: 0 var(--gutter);
+    background-color: rgba(24, 10, 19, 0.96);
+    border-bottom: 1px solid var(--butter-linha);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo em {
+    font-style: normal;
+    opacity: 0.55;
+    margin: 0 0.1em;
+}
+
+.logo-rec {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--rec);
+    box-shadow: 0 0 8px var(--rec);
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.menu a {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.72rem;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--butter-suave);
+    border-bottom: 1px solid transparent;
+    transition: color var(--rapido) var(--ease), border-color var(--rapido) var(--ease);
+}
+
+.menu a:hover {
+    color: var(--butter);
+    border-bottom-color: var(--butter);
+}
+
+.menu a.menu-destaque {
+    margin-left: 0.5rem;
+    padding: 0.6rem 1rem;
+    color: var(--aubergine);
+    background-color: var(--butter);
+    border: 0;
+}
+
+.menu a.menu-destaque:hover {
+    box-shadow: 0 0 16px var(--brilho);
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 1px solid var(--butter-linha-forte);
+    cursor: pointer;
+}
+
+.menu-toggle-barras,
+.menu-toggle-barras::before,
+.menu-toggle-barras::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    margin: 0 auto;
+    background-color: currentColor;
+    transition: transform var(--medio) var(--ease);
+}
+
+.menu-toggle-barras { position: relative; }
+
+.menu-toggle-barras::before,
+.menu-toggle-barras::after {
+    content: "";
+    position: absolute;
+    left: 0;
+}
+
+.menu-toggle-barras::before { top: -6px; }
+.menu-toggle-barras::after { top: 6px; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-barras { background-color: transparent; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-barras::before { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-barras::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* ==========================================
+   BOTÕES
+   ========================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.8rem 1.6rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 1px solid var(--butter);
+    cursor: pointer;
+    transition: background-color var(--rapido) var(--ease), color var(--rapido) var(--ease), box-shadow var(--medio) var(--ease);
+}
+
+.btn-primario {
+    background-color: var(--butter);
+    color: var(--aubergine);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--butter);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    box-shadow: 0 0 22px var(--brilho);
+}
+
+.btn-secundario:hover {
+    background-color: rgba(255, 237, 168, 0.08);
+}
+
+/* ==========================================
+   CAPA (tela inteira)
+   ========================================== */
+.capa {
+    padding: 0 0 clamp(3rem, 6vw, 5rem);
+}
+
+.capa-tela {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - var(--altura-topo));
+    min-height: calc(100svh - var(--altura-topo));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1rem, 3vw, 2rem) max(var(--gutter), calc((100% - var(--largura)) / 2 + var(--gutter)));
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(255, 237, 168, 0.06) 0%, rgba(255, 237, 168, 0) 55%),
+        #12060E;
+    border-bottom: 1px solid var(--butter-linha);
+    box-shadow: inset 0 0 180px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+}
+
+/* Letreiro de videocassete */
+.osd,
+.osd-legenda {
+    font-family: var(--fonte-osd);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: -1px 0 var(--vhs-vermelho), 1px 0 var(--vhs-azul);
+}
+
+.osd {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    line-height: 1.1;
+    color: var(--butter-suave);
+}
+
+.osd-base {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.capa-centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.capa-apresenta {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+    text-align: center;
+    font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--butter-suave);
+}
+
+/* Bloco do nome, no estilo de logotipo anos 80 */
+.capa-titulo {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 144;
+    line-height: 0.9;
+}
+
+.capa-nome {
+    font-size: clamp(4rem, 15vw, 11rem);
+    letter-spacing: -0.045em;
+}
+
+.capa-listras {
+    width: clamp(70px, 18vw, 230px);
+    height: 0.5em;
+    font-size: clamp(4rem, 15vw, 11rem);
+    margin-top: 0.12em;
+}
+
+.capa-sobrenome {
+    grid-column: 1 / -1;
+    margin-top: 0.12em;
+    font-size: clamp(1.9rem, 6.6vw, 4.9rem);
+    letter-spacing: -0.03em;
+}
+
+.capa-subtitulo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 0.9rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--butter-linha-forte);
+    border-bottom: 1px solid var(--butter-linha-forte);
+    font-size: clamp(0.72rem, 1.4vw, 0.85rem);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--butter-suave);
+}
+
+.capa-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.capa-objetivo {
+    max-width: 62ch;
+    margin: clamp(2rem, 4vw, 3rem) auto 0;
+    padding: 0 var(--gutter);
+    text-align: center;
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    font-style: italic;
+    color: var(--butter-suave);
+}
+
+/* ==========================================
+   SEÇÕES
+   ========================================== */
+.secao {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: clamp(3.5rem, 8vw, 6rem) var(--gutter);
+    border-top: 1px solid var(--butter-linha);
+}
+
+.secao-cabecalho {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.secao-rotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.72rem;
+    color: var(--butter-fraco);
+}
+
+.secao-rotulo::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background-color: var(--butter-fraco);
+}
+
+.secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+    font-size: clamp(2.4rem, 6vw, 4rem);
+}
+
+.secao-cabecalho h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 1em;
+    font-weight: 600;
+    font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 144;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.secao-intro {
+    max-width: 60ch;
+    margin-top: 1rem;
+    color: var(--butter-suave);
+}
+
+/* ==========================================
+   SOBRE MIM
+   ========================================== */
+.perfil {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+}
+
+.crt-tv {
+    position: relative;
+    padding: 14px;
+    background: linear-gradient(180deg, #3B2133 0%, #22111D 100%);
+    border: 1px solid #4E2B45;
+    border-radius: 26px / 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 237, 168, 0.08), 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.crt-tv img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 18px / 14px;
+}
+
+.crt-tv::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 18px / 14px;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 40%),
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(30, 13, 24, 0.3) 2px 3px),
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(30, 13, 24, 0.65) 100%);
+}
+
+.osd-legenda {
+    position: absolute;
+    left: 32px;
+    top: 26px;
+    z-index: 2;
+    font-size: 1.3rem;
+    color: var(--butter);
+}
+
+.perfil-infos h3 {
+    font-size: 0.72rem;
+    color: var(--butter-fraco);
+    margin-bottom: 0.4rem;
+}
+
+.perfil-infos p {
+    margin-bottom: 1.75rem;
+}
+
+.perfil-infos p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   GRADE CURRICULAR (parede de TVs)
+   ========================================== */
+.grade {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.grade-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+}
+
+.grade-titulo::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--butter-linha);
+}
+
+.tv-parede {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+    background-color: #12060E;
+    border: 1px solid #2A1324;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+}
+
+.tv {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 12px 12px 10px;
+    text-decoration: none;
+    background: linear-gradient(180deg, #3B2133 0%, #2A1625 55%, #22111D 100%);
+    border: 1px solid #4E2B45;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 0 rgba(255, 237, 168, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+    transition: transform var(--medio) var(--ease), box-shadow var(--medio) var(--ease);
+}
+
+.tv-tela {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    aspect-ratio: 4 / 3;
+    padding: 1rem 0.9rem;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 18% / 14%;
+    background-color: #0C0409;
+    color: var(--butter);
+    box-shadow: inset 0 0 0 3px #0A0307, inset 0 0 28px rgba(0, 0, 0, 0.85);
+    isolation: isolate;
+    transition: filter var(--medio) var(--ease);
+}
+
+.tv-tela::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 40%),
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.26) 2px 3px),
+        radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.tv-tela::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+}
+
+.tv-osd {
+    position: absolute;
+    left: 11%;
+    top: 10%;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    opacity: 0.8;
+}
+
+.tv-nome {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-shadow: -1px 0 var(--vhs-vermelho), 1px 0 var(--vhs-azul), 0 0 12px var(--brilho);
+}
+
+.tv-desc {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    opacity: 0.75;
+    max-width: 24ch;
+}
+
+.tv-painel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 16px;
+    padding: 0 4px;
+}
+
+.tv-painel i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #6A4560, #1B0A17 70%);
+}
+
+.tv-painel b {
+    flex: 1;
+    height: 8px;
+    margin-left: 6px;
+    background: repeating-linear-gradient(90deg, #12060E 0 2px, rgba(0, 0, 0, 0) 2px 5px);
+    opacity: 0.8;
+}
+
+/* Variações de tela */
+.tv--manteiga .tv-tela {
+    background-color: var(--butter);
+    color: var(--aubergine);
+}
+
+.tv--manteiga .tv-nome {
+    text-shadow: -1px 0 rgba(255, 70, 90, 0.3), 1px 0 rgba(70, 150, 255, 0.3);
+}
+
+.tv--fosforo .tv-tela {
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 120, 120, 0.08) 0 1px, rgba(255, 237, 168, 0.08) 1px 2px, rgba(120, 180, 255, 0.08) 2px 3px),
+        radial-gradient(ellipse at center, #4A2840 0%, #1E0D18 80%);
+}
+
+.tv--chiado .tv-tela {
+    background-color: #2A1424;
+}
+
+.tv--chiado .tv-tela::before {
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.93 0 0 0 0 0.66 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.tv--barras .tv-tela::before {
+    opacity: 0.3;
+    background: linear-gradient(90deg,
+        #FFEDA8 0 14.28%, #E8C98A 14.28% 28.56%, #C99B7E 28.56% 42.84%, #9C6B78 42.84% 57.12%,
+        #6E4466 57.12% 71.4%, #4A2840 71.4% 85.68%, #301728 85.68% 100%);
+}
+
+.tv--escuro .tv-tela {
+    background: radial-gradient(ellipse at center, #2A1424 0%, #0C0409 75%);
+}
+
+.tv:hover,
+.tv:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 rgba(255, 237, 168, 0.12), 0 14px 26px rgba(0, 0, 0, 0.5);
+}
+
+.tv:hover .tv-tela,
+.tv:focus-visible .tv-tela {
+    filter: brightness(1.18);
+}
+
+.tv-ficha {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1.25rem;
+    background-color: #1A0A15;
+    border: 1px solid #2A1324;
+    border-radius: 6px;
+}
+
+.tv-ficha-linha {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.tv-ficha-linha small {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--butter-fraco);
+}
+
+/* ==========================================
+   ATIVIDADES EXTRAS (cartões que abrem abas)
+   ========================================== */
+.lista-atividades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.item-extra {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    width: 100%;
+    height: 100%;
+    padding: 1.6rem 1.5rem 1.5rem;
+    text-align: left;
+    background-color: rgba(24, 10, 19, 0.65);
+    border: 1px solid var(--butter-linha);
+    border-top: 4px solid var(--butter);
+    cursor: pointer;
+    transition: border-color var(--rapido), transform var(--medio) var(--ease), box-shadow var(--medio) var(--ease);
+}
+
+.item-extra:hover,
+.item-extra:focus-visible {
+    border-color: var(--butter-linha-forte);
+    border-top-color: var(--butter);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(255, 237, 168, 0.08);
+}
+
+.item-extra-tipo {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--butter-fraco);
+}
+
+.item-extra-titulo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.item-extra-desc {
+    font-size: 0.97rem;
+    color: var(--butter-suave);
+}
+
+.item-extra-acao {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.item-extra-acao span {
+    display: inline-block;
+    transition: transform var(--medio) var(--ease);
+}
+
+.item-extra:hover .item-extra-acao span {
+    transform: translateX(4px);
+}
+
+/* ==========================================
+   ABAS (janelas que abrem por cima do site)
+   ========================================== */
+.aba {
+    width: min(1040px, calc(100% - 2rem));
+    max-width: none;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    color: var(--butter);
+    background: transparent;
+    border: 0;
+    overflow: visible;
+}
+
+.aba::backdrop {
+    background: rgba(8, 2, 6, 0.82);
+}
+
+.aba[open] {
+    animation: aba-abre 0.3s var(--ease);
+}
+
+@keyframes aba-abre {
+    from { opacity: 0; transform: scale(0.98, 0.94); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Moldura de TV */
+.aba-tela {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 237, 168, 0.05), rgba(255, 237, 168, 0) 60%),
+        #160810;
+    border: 10px solid #2A1625;
+    border-radius: 22px / 18px;
+    box-shadow: 0 0 0 1px #4E2B45, inset 0 0 60px rgba(0, 0, 0, 0.7), 0 30px 80px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.aba-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem) 1rem;
+    border-bottom: 1px solid var(--butter-linha);
+}
+
+.aba-rotulo {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--butter-fraco);
+    margin-bottom: 0.35rem;
+}
+
+.aba-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.aba-titulo .listras {
+    width: clamp(48px, 8vw, 90px);
+}
+
+.aba-fechar {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid var(--butter-linha-forte);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color var(--rapido), color var(--rapido);
+}
+
+.aba-fechar:hover,
+.aba-fechar:focus-visible {
+    background-color: var(--butter);
+    color: var(--aubergine);
+}
+
+.aba-fechar svg {
+    width: 18px;
+    height: 18px;
+}
+
+.aba-corpo {
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.aba-intro {
+    max-width: 68ch;
+    margin-bottom: 1.75rem;
+    color: var(--butter-suave);
+}
+
+.aba-subtitulo {
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 2rem 0 1rem;
+}
+
+/* Certificados: uma área para cada */
+.certificados {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+}
+
+.certificado {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(48, 23, 40, 0.55);
+    border: 1px solid var(--butter-linha);
+}
+
+.certificado-imagem,
+.foto {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.414 / 1;
+    background-color: #0C0409;
+    border-bottom: 1px solid var(--butter-linha);
+    overflow: hidden;
+}
+
+.certificado-imagem img,
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--medio) var(--ease);
+}
+
+a.certificado-imagem:hover img,
+a.foto:hover img {
+    transform: scale(1.03);
+}
+
+/* Espaço reservado até a imagem ser enviada */
+.vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--butter-fraco);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background:
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.3) 2px 3px),
+        radial-gradient(ellipse at center, #2A1424 0%, #0C0409 80%);
+}
+
+.vazio svg {
+    width: 28px;
+    height: 28px;
+    opacity: 0.7;
+}
+
+.certificado-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.1rem 1.15rem;
+}
+
+.certificado-info h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+}
+
+.certificado-meta {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--butter-fraco);
+}
+
+.certificado-info p:not(.certificado-meta) {
+    font-size: 0.93rem;
+    color: var(--butter-suave);
+}
+
+/* Galeria de fotos */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 0.75rem;
+}
+
+.foto {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--butter-linha);
+}
+
+/* Currículo dentro da aba */
+.curriculo-embed {
+    position: relative;
+    width: 100%;
+    height: min(66vh, 900px);
+    background-color: #fff;
+    border: 1px solid var(--butter-linha-forte);
+}
+
+.curriculo-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.aba-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.aba-nota {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--butter-fraco);
+}
+
+html.aba-aberta {
+    overflow: hidden;
+}
+
+/* ==========================================
+   PORTFÓLIOS ANTERIORES (fitas VHS)
+   ========================================== */
+.fitas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.fita {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.1rem;
+    text-decoration: none;
+    background-color: #170911;
+    border: 1px solid var(--aubergine-borda);
+    border-radius: 6px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    transition: transform var(--medio) var(--ease), box-shadow var(--medio) var(--ease);
+}
+
+.fita:hover,
+.fita:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 44px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 237, 168, 0.1);
+}
+
+.fita-etiqueta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1rem 1.1rem;
+    color: var(--aubergine);
+    background:
+        repeating-linear-gradient(to bottom, rgba(48, 23, 40, 0) 0 23px, rgba(48, 23, 40, 0.12) 23px 24px),
+        var(--butter);
+    border-radius: 2px;
+}
+
+.fita-ano {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.fita-ano::after {
+    content: "";
+    flex: 1;
+    max-width: 90px;
+    height: 0.5em;
+    background: repeating-linear-gradient(to bottom, var(--aubergine) 0 14%, rgba(0, 0, 0, 0) 14% 24%);
+}
+
+.fita-desc {
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.fita-janela {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 64px;
+    margin: 0 12%;
+    background-color: #0C0409;
+    border: 1px solid var(--aubergine-borda);
+    border-radius: 4px;
+}
+
+.fita-janela i {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #0C0409 0 7px, transparent 8px),
+        repeating-conic-gradient(var(--butter-fraco) 0 12deg, transparent 12deg 60deg),
+        radial-gradient(circle, #3A2030 0 22px);
+}
+
+.fita:hover .fita-janela i {
+    animation: girar 2s linear infinite;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.fita-acao {
+    align-self: flex-end;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* ==========================================
+   CURRÍCULO
+   ========================================== */
+.curriculo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background-color: rgba(24, 10, 19, 0.65);
+    border: 1px solid var(--butter-linha-forte);
+}
+
+.curriculo p {
+    flex: 1 1 320px;
+    max-width: 60ch;
+    color: var(--butter-suave);
+}
+
+.curriculo-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+.rodape {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) 5.5rem;
+    background-color: var(--aubergine-escuro);
+    border-top: 1px solid var(--butter-linha);
+}
+
+.rodape-conteudo {
+    max-width: var(--largura);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+}
+
+.rodape-assinatura {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.rodape-osd {
+    font-size: 0.72rem;
+    color: var(--butter-fraco);
+}
+
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+    padding: 6px;
+}
+
+/* Bolinha com o símbolo de cada site */
+.rede {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    color: var(--aubergine);
+    background-color: var(--butter);
+    box-shadow: 0 0 0 1px var(--butter), 0 0 0 5px var(--aubergine-escuro), 0 0 0 6px var(--butter-linha-forte);
+    text-decoration: none;
+    transition: transform var(--medio) var(--ease), box-shadow var(--medio) var(--ease), background-color var(--rapido), color var(--rapido);
+}
+
+.rede svg {
+    width: 22px;
+    height: 22px;
+}
+
+.rede:hover,
+.rede:focus-visible {
+    transform: translateY(-3px);
+    color: var(--butter);
+    background-color: var(--aubergine);
+    box-shadow: 0 0 0 1px var(--butter), 0 0 20px var(--brilho);
+}
+
+.rede::after {
+    content: attr(data-rotulo);
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 0.35rem 0.6rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--aubergine);
+    background-color: var(--butter);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--rapido), transform var(--rapido) var(--ease);
+}
+
+.rede:hover::after,
+.rede:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.rodape-copyright {
+    max-width: var(--largura);
+    margin: 2rem auto 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--butter-linha);
+    font-size: 0.85rem;
+    color: var(--butter-fraco);
+}
+
+/* ==========================================
+   BOTÃO LIGA/DESLIGA VHS (canto esquerdo)
+   ========================================== */
+.vhs-botao {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 9500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.55rem 0.95rem 0.55rem 0.7rem;
+    font-size: 0.66rem;
+    line-height: 1;
+    color: var(--butter);
+    background-color: rgba(18, 6, 14, 0.94);
+    border: 1px solid var(--butter-linha-forte);
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: border-color var(--rapido), box-shadow var(--medio);
+}
+
+.vhs-botao:hover {
+    border-color: var(--butter);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 16px rgba(255, 237, 168, 0.2);
+}
+
+/* Interruptor */
+.vhs-botao-chave {
+    position: relative;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 16px;
+    border-radius: 999px;
+    background-color: var(--butter);
+    transition: background-color var(--rapido);
+}
+
+.vhs-botao-chave::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--aubergine);
+    transition: left var(--medio) var(--ease), background-color var(--rapido);
+}
+
+.vhs-botao[aria-pressed="false"] .vhs-botao-chave {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--butter-linha-forte);
+}
+
+.vhs-botao[aria-pressed="false"] .vhs-botao-chave::after {
+    left: 2px;
+    background-color: var(--butter-fraco);
+}
+
+/* =========================================================
+   PÁGINAS DAS MATÉRIAS
+   ========================================================= */
+.hero-materia {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) clamp(1.5rem, 3vw, 2rem);
+}
+
+.hero-materia-conteudo {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(255, 237, 168, 0.05), rgba(255, 237, 168, 0) 65%),
+        #160810;
+    border: 1px solid var(--butter-linha);
+    border-radius: 22px / 18px;
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+}
+
+.voltar {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-decoration: none;
+    color: var(--butter-fraco);
+    margin-bottom: 1.5rem;
+    transition: color var(--rapido);
+}
+
+.voltar:hover {
+    color: var(--butter);
+}
+
+.hero-materia-canal {
+    font-size: 0.72rem;
+    color: var(--butter-suave);
+    margin-bottom: 0.6rem;
+}
+
+.hero-materia h1 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    font-weight: 600;
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    overflow-wrap: break-word;
+}
+
+.hero-materia-conteudo > p:last-child:not(.hero-materia-canal) {
+    max-width: 62ch;
+    margin-top: 1.1rem;
+    color: var(--butter-suave);
+}
+
+/* ---------- Abas de trimestre ---------- */
+.trimestres-nav,
+.navegacao-trimestres {
+    position: sticky;
+    top: var(--altura-topo);
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.85rem max(var(--gutter), calc((100% - var(--largura)) / 2 + var(--gutter)));
+    background-color: rgba(40, 18, 33, 0.97);
+    border-bottom: 1px solid var(--butter-linha);
+}
+
+.btn-trimestre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.72rem;
+    line-height: 1;
+    color: var(--butter-suave);
+    background-color: transparent;
+    border: 1px solid var(--butter-linha-forte);
+    cursor: pointer;
+    transition: background-color var(--rapido), color var(--rapido), border-color var(--rapido);
+}
+
+.btn-trimestre:hover {
+    color: var(--butter);
+    border-color: var(--butter);
+}
+
+.btn-trimestre.ativo {
+    color: var(--aubergine);
+    background-color: var(--butter);
+    border-color: var(--butter);
+}
+
+.btn-trimestre.ativo::before {
+    content: "▶";
+    font-size: 0.8em;
+}
+
+/* ---------- Seção do trimestre ---------- */
+.secao-trimestre {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+.secao-trimestre.ativo {
+    animation: troca 0.35s var(--ease);
+}
+
+@keyframes troca {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.secao-trimestre > h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+}
+
+.secao-trimestre > h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--butter-linha);
+}
+
+.container-atividades {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 5vw, 3rem);
+}
+
+.mensagem-aviso {
+    padding: 2rem;
+    text-align: center;
+    font-style: italic;
+    color: var(--butter-fraco);
+    border: 1px dashed var(--butter-linha-forte);
+}
+
+/* ---------- Card de atividade ---------- */
+.atividade-item {
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    background-color: rgba(24, 10, 19, 0.6);
+    border: 1px solid var(--butter-linha);
+    border-top: 3px solid var(--butter);
+}
+
+.atividade-item h3 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.9rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+}
+
+.tag {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    color: var(--butter-suave);
+    border: 1px solid var(--butter-linha-forte);
+}
+
+/* ---------- Embeds ---------- */
+.atividade-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    background-color: #0C0409;
+    border: 1px solid var(--butter-linha-forte);
+}
+
+.atividade-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.cartilha-embed { aspect-ratio: 1 / 1.414; }
+.atividade-embed-retrato { aspect-ratio: 8 / 12.5; }
+.padlet-embed { aspect-ratio: auto; height: 520px; }
+
+.atividade-embed-vertical {
+    aspect-ratio: 2 / 5;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.documento-embed {
+    position: relative;
+    aspect-ratio: 8.5 / 11;
+    max-height: 780px;
+    background-color: #fff;
+}
+
+.documento-embed:not(.atividade-embed) {
+    width: 100%;
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--butter-linha-forte);
+}
+
+.documento-embed:not(.atividade-embed) iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Fotos com cor de fita */
+main img {
+    filter: saturate(0.88) contrast(1.06) sepia(0.12);
+}
+
+html.sem-vhs main img {
+    filter: none;
+}
+
+/* Linhas de TV por cima dos trabalhos (os cliques passam) */
+.atividade-embed::after,
+.documento-embed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(20, 5, 15, 0.18) 2px 3px);
+}
+
+.atividade-item .imagem-nota {
+    width: min(100%, 460px);
+    height: auto;
+    margin: 0 0 1.5rem;
+    background-color: #fff;
+    border: 1px solid var(--butter-linha-forte);
+}
+
+/* ---------- Texto da atividade ---------- */
+.conteudo-atividade > h3 {
+    margin-top: 0.25rem;
+}
+
+.descricao {
+    max-width: 75ch;
+    margin-bottom: 1rem;
+    color: var(--butter-suave);
+}
+
+.descricao strong {
+    color: var(--butter);
+    font-weight: 600;
+}
+
+.info-extra {
+    max-width: 75ch;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--butter-suave);
+    background-color: rgba(48, 23, 40, 0.7);
+    border-left: 2px solid var(--butter-linha-forte);
+}
+
+.info-extra > strong:first-child {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.68rem;
+    color: var(--butter);
+}
+
+.info-extra p + p,
+.info-extra li + li {
+    margin-top: 0.35rem;
+}
+
+.info-extra strong {
+    color: var(--butter);
+}
+
+.link-arquivo,
+.link-projeto a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-decoration: none;
+    color: var(--aubergine);
+    background-color: var(--butter);
+    border: 1px solid var(--butter);
+    transition: box-shadow var(--medio) var(--ease);
+}
+
+.link-arquivo::after,
+.link-projeto a::after {
+    content: "↗";
+    font-size: 1.1em;
+    letter-spacing: 0;
+}
+
+.link-arquivo:hover,
+.link-projeto a:hover {
+    box-shadow: 0 0 20px var(--brilho);
+}
+
+.link-projeto {
+    margin-top: 1rem;
+    color: var(--butter-suave);
+}
+
+/* =========================================================
+   TV LIGANDO (primeira visita) e TROCA DE CANAL (entre páginas)
+   As classes são colocadas por um script curto no <head>.
+   ========================================================= */
+html.tv-ligando,
+html.tv-canal,
+html.tv-saindo {
+    overflow: hidden;
+}
+
+/* A própria página "liga": ponto -> linha -> abre na vertical -> foca */
+html.tv-ligando body {
+    transform-origin: 50% 50vh;
+    animation: tv-liga 1.7s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+@keyframes tv-liga {
+    0% { transform: scale(0.004, 0.003); filter: brightness(2.2) saturate(0.6); opacity: 0; }
+    10% { transform: scale(0.012, 0.003); filter: brightness(2.2) saturate(0.6); opacity: 1; }
+    34% { transform: scale(1, 0.004); filter: brightness(2) saturate(0.7); opacity: 1; }
+    40% { transform: scale(1, 0.004); filter: brightness(2) saturate(0.7); }
+    62% { transform: scale(1, 1.02); filter: brightness(1.45) blur(1.5px) saturate(0.85); }
+    80% { transform: scale(1, 1); filter: brightness(1.12) blur(0.5px); }
+    100% { transform: none; filter: none; opacity: 1; }
+}
+
+/* Chiado de troca de canal (camada própria) */
+html.tv-canal::after,
+html.tv-saindo::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    background-color: #120610;
+    background-image:
+        repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.35) 2px 3px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.93 0 0 0 0 0.66 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Chegando na página: o chiado se dissipa */
+html.tv-canal::after {
+    animation:
+        canal-chiado 0.18s steps(3) infinite,
+        canal-some 0.6s ease-out forwards;
+}
+
+html.tv-canal body {
+    animation: canal-rola 0.6s var(--ease) both;
+}
+
+/* Saindo da página: o chiado aparece */
+html.tv-saindo::after {
+    animation:
+        canal-chiado 0.18s steps(3) infinite,
+        canal-aparece 0.3s ease-in forwards;
+}
+
+@keyframes canal-chiado {
+    0% { background-position: 0 0, 0 0; }
+    33% { background-position: 0 1px, -60px 40px; }
+    66% { background-position: 0 2px, 50px -70px; }
+    100% { background-position: 0 0, -30px 90px; }
+}
+
+@keyframes canal-some {
+    0%, 30% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes canal-aparece {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes canal-rola {
+    0% { transform: translateY(-4%); }
+    45% { transform: translateY(1.5%); }
+    100% { transform: none; }
+}
+
+/* =========================================================
+   EFEITO VHS DESLIGADO (botão do canto)
+   ========================================================= */
+html.sem-vhs::before,
+html.sem-vhs body::before,
+html.sem-vhs body::after,
+html.sem-vhs .atividade-embed::after,
+html.sem-vhs .documento-embed::after {
+    display: none;
+}
+
+html.sem-vhs main p,
+html.sem-vhs main li,
+html.sem-vhs main h3,
+html.sem-vhs main a,
+html.sem-vhs main button,
+html.sem-vhs .topo a,
+html.sem-vhs .rodape p,
+html.sem-vhs .tv-nome,
+html.sem-vhs .osd,
+html.sem-vhs .osd-legenda {
+    text-shadow: none;
+}
+
+html.sem-vhs .fosforo,
+html.sem-vhs .secao-cabecalho h2,
+html.sem-vhs .hero-materia h1,
+html.sem-vhs .capa-sobrenome {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--butter);
+    filter: none;
+}
+
+html.sem-vhs .listras {
+    filter: none;
+}
+
+/* ==========================================
+   RESPONSIVO
+   ========================================== */
+@media (max-width: 1100px) {
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .menu {
+        position: absolute;
+        top: var(--altura-topo);
+        left: 0;
+        right: 0;
+        display: none;
+        padding: 0.75rem var(--gutter) 1.25rem;
+        background-color: var(--aubergine-escuro);
+        border-bottom: 1px solid var(--butter-linha);
+    }
+
+    .menu.aberto {
+        display: block;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .menu a {
+        display: block;
+        padding: 0.95rem 0.75rem;
+        font-size: 0.78rem;
+    }
+
+    .menu a.menu-destaque {
+        margin: 0.5rem 0 0;
+        text-align: center;
+    }
+
+    .perfil {
+        grid-template-columns: 1fr;
+    }
+
+    .tv-parede {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-atividades {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        font-size: 1rem;
+    }
+
+    .capa-tela {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .capa-acoes {
+        flex-direction: column;
+        align-self: stretch;
+    }
+
+    .tv-parede {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .tv {
+        padding: 8px 8px 6px;
+    }
+
+    .tv-desc {
+        display: none;
+    }
+
+    .tv-nome {
+        font-size: 1.02rem;
+    }
+
+    .btn-trimestre {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        padding: 0.5rem 0.3rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.08em;
+    }
+
+    .padlet-embed {
+        height: 420px;
+    }
+
+    .curriculo-acoes,
+    .curriculo-acoes .btn {
+        width: 100%;
+    }
+
+    .aba {
+        width: calc(100% - 1rem);
+    }
+
+    .aba-tela {
+        border-width: 6px;
+    }
+
+    .curriculo-embed {
+        height: 60vh;
+    }
+
+    .vhs-botao {
+        left: 10px;
+        bottom: 10px;
+    }
+}
+
+/* ==========================================
+   MOVIMENTO REDUZIDO
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}

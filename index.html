@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Escolar | Larissa Amorim Kussler</title>
+    <meta name="description" content="Portfólio escolar de Larissa Amorim Kussler: Ensino Médio e Curso Técnico em Desenvolvimento de Sistemas.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Abertura: TV ligando (1ª visita) ou troca de canal (outras páginas); lembra se o VHS está desligado -->
+    <script>
+        (function () {
+            var h = document.documentElement, vhs = true, viu = false;
+            try { vhs = localStorage.getItem("vhs") !== "off"; } catch (e) {}
+            if (!vhs) h.classList.add("sem-vhs");
+            if (!vhs || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            try { viu = sessionStorage.getItem("tv-ligada") === "sim"; sessionStorage.setItem("tv-ligada", "sim"); } catch (e) {}
+            var c = viu ? "tv-canal" : "tv-ligando";
+            h.classList.add(c);
+            setTimeout(function () { h.classList.remove(c); }, viu ? 700 : 1800);
+        })();
+    </script>
+</head>
+<body class="pagina-inicial">
+
+    <!-- 1. CABEÇALHO -->
+    <header class="topo">
+        <a class="logo" href="#inicio" aria-label="Voltar para a capa">
+            <span class="logo-rec" aria-hidden="true"></span>
+            <span>Larissa<em>·</em>Portfólio</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-toggle-barras" aria-hidden="true"></span>
+            <span class="sr-only">Abrir menu</span>
+        </button>
+        <nav id="menu-principal" class="menu" aria-label="Navegação principal">
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre-mim">Sobre mim</a></li>
+                <li><a href="#grade">Grade curricular</a></li>
+                <li><a href="#atividades-extras">Atividades extras</a></li>
+                <li><a href="#portfolios-anteriores">Portfólios anteriores</a></li>
+                <li><a href="#curriculo" class="menu-destaque">Currículo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. CAPA -->
+        <section id="inicio" class="capa" aria-labelledby="capa-titulo">
+            <div class="capa-tela">
+                <div class="osd" aria-hidden="true">
+                    <span>PLAY ▶</span>
+                    <span>SP</span>
+                </div>
+
+                <div class="capa-centro">
+                    <p class="capa-apresenta">Ensino Médio &amp; Curso Técnico apresentam</p>
+
+                    <h1 id="capa-titulo" class="capa-titulo">
+                        <span class="capa-nome fosforo">Larissa</span>
+                        <span class="listras capa-listras" aria-hidden="true"></span>
+                        <span class="capa-sobrenome">Amorim Kussler</span>
+                    </h1>
+
+                    <p class="capa-subtitulo">
+                        <span>Ensino Médio</span>
+                        <span aria-hidden="true">·</span>
+                        <span>Técnico em Desenvolvimento de Sistemas</span>
+                    </p>
+
+                    <div class="capa-acoes">
+                        <a href="#grade" class="btn btn-primario">Explorar matérias</a>
+                        <a href="#sobre-mim" class="btn btn-secundario">Sobre mim</a>
+                    </div>
+                </div>
+
+                <div class="osd osd-base" aria-hidden="true">
+                    <span>
+                        <span data-relogio="hora">PM 4:04</span><br>
+                        <span data-relogio="data">DEZ. 01 2026</span>
+                    </span>
+                </div>
+            </div>
+
+            <p class="capa-objetivo">
+                Este espaço foi criado para organizar, documentar e apresentar minha jornada no ensino médio e no curso técnico, reunindo meus principais trabalhos, aprendizados e conquistas, trimestre a trimestre.
+            </p>
+        </section>
+
+        <!-- 3. SOBRE MIM -->
+        <section id="sobre-mim" class="secao">
+            <header class="secao-cabecalho">
+                <p class="secao-rotulo">01</p>
+                <div class="secao-titulo">
+                    <h2>Sobre mim</h2>
+                    <span class="listras" aria-hidden="true"></span>
+                </div>
+            </header>
+
+            <div class="perfil">
+                <figure class="perfil-imagem crt-tv">
+                    <img src="WhatsApp Image 2026-08-21 at 21.38.58.jpg" alt="Foto de Larissa Amorim Kussler">
+                    <figcaption class="osd-legenda" aria-hidden="true">REC ● &nbsp;LARISSA.MOV</figcaption>
+                </figure>
+
+                <div class="perfil-infos">
+                    <h3>Apresentação</h3>
+                    <p>[Escreva aqui um parágrafo sobre quem você é, de onde vem e quais são seus valores como estudante.]</p>
+
+                    <h3>Formação</h3>
+                    <p>Aluna do Ensino Médio integrado ao Curso Técnico em Desenvolvimento de Sistemas na instituição [Nome da sua Escola/Instituição].</p>
+
+                    <h3>Interesses</h3>
+                    <p>[Liste aqui seus principais interesses, áreas que mais gosta de estudar, tecnologias que curte aprender e objetivos para o futuro profissional.]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GRADE CURRICULAR -->
+        <section id="grade" class="secao">
+            <header class="secao-cabecalho">
+                <p class="secao-rotulo">02</p>
+                <div class="secao-titulo">
+                    <h2>Grade curricular</h2>
+                    <span class="listras" aria-hidden="true"></span>
+                </div>
+                <p class="secao-intro">Escolha uma TV para ver as atividades de cada matéria, separadas por trimestre.</p>
+            </header>
+
+            <div class="grade">
+                <div id="areas-conhecimento" class="grade-grupo">
+                    <h3 class="grade-titulo">Ensino Médio</h3>
+                    <ul class="tv-parede">
+                        <li>
+                            <a class="tv tv--manteiga" href="linguagens.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">01</span>
+                                    <span class="tv-nome">Linguagens</span>
+                                    <span class="tv-desc">Português, Literatura, Artes, Ed. Física e Línguas</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--fosforo" href="mtm.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">02</span>
+                                    <span class="tv-nome">Matemática</span>
+                                    <span class="tv-desc">Matemática e suas tecnologias</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--chiado" href="humanas.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">03</span>
+                                    <span class="tv-nome">Ciências Humanas</span>
+                                    <span class="tv-desc">História, Geografia, Filosofia e Sociologia</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--escuro" href="natureza.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">04</span>
+                                    <span class="tv-nome">Ciências da Natureza</span>
+                                    <span class="tv-desc">Biologia, Física e Química</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="curso-tecnico" class="grade-grupo">
+                    <h3 class="grade-titulo">Curso Técnico</h3>
+                    <ul class="tv-parede">
+                        <li>
+                            <a class="tv tv--escuro" href="desedesistemas.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">05</span>
+                                    <span class="tv-nome">Desenvolvimento de Sistemas</span>
+                                    <span class="tv-desc">Lógica, programação e software</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--manteiga" href="bancodedados.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">06</span>
+                                    <span class="tv-nome">Banco de Dados</span>
+                                    <span class="tv-desc">Modelagem de dados, SQL e SGBDs</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--barras" href="modelagem.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">07</span>
+                                    <span class="tv-nome">Modelagem de Sistemas</span>
+                                    <span class="tv-desc">UML, requisitos e documentação</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--fosforo" href="iot.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">08</span>
+                                    <span class="tv-nome">Internet das Coisas</span>
+                                    <span class="tv-desc">Arduino, sensores e automação</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--chiado" href="programacaoapp.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">09</span>
+                                    <span class="tv-nome">Programação de Aplicativos</span>
+                                    <span class="tv-desc">Desenvolvimento de aplicativos</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--escuro" href="testedesistemas.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">10</span>
+                                    <span class="tv-nome">Teste de Sistemas</span>
+                                    <span class="tv-desc">Qualidade e testes de software</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="tv tv--manteiga" href="implantacaodesistemas.html">
+                                <span class="tv-tela">
+                                    <span class="tv-osd" aria-hidden="true">11</span>
+                                    <span class="tv-nome">Implantação de Sistemas</span>
+                                    <span class="tv-desc">Colocar sistemas em funcionamento</span>
+                                </span>
+                                <span class="tv-painel" aria-hidden="true"><i></i><i></i><b></b></span>
+                            </a>
+                        </li>
+                        <li class="tv-ficha" aria-hidden="true">
+                            <span class="tv-ficha-linha">Ensino Médio <small>4 matérias</small></span>
+                            <span class="tv-ficha-linha">Curso Técnico <small>7 matérias</small></span>
+                            <span class="tv-ficha-linha">Trimestres <small>1º · 2º · 3º</small></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ATIVIDADES EXTRAS (cada cartão abre uma aba) -->
+        <section id="atividades-extras" class="secao">
+            <header class="secao-cabecalho">
+                <p class="secao-rotulo">03</p>
+                <div class="secao-titulo">
+                    <h2>Atividades extras</h2>
+                    <span class="listras" aria-hidden="true"></span>
+                </div>
+            </header>
+
+            <ul class="lista-atividades">
+                <li>
+                    <button class="item-extra" type="button" data-abrir="aba-certificados" aria-haspopup="dialog">
+                        <span class="item-extra-tipo">Certificados</span>
+                        <span class="item-extra-titulo">Olimpíadas e Certificados</span>
+                        <span class="item-extra-desc">Olimpíadas do conhecimento, hackathons e desafios de que participei.</span>
+                        <span class="item-extra-acao">Ver certificados <span aria-hidden="true">→</span></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="item-extra" type="button" data-abrir="aba-iniciacao" aria-haspopup="dialog">
+                        <span class="item-extra-tipo">Pesquisa</span>
+                        <span class="item-extra-titulo">Iniciação Científica de Humanas</span>
+                        <span class="item-extra-desc">Descrição do projeto de pesquisa e fotos da iniciação.</span>
+                        <span class="item-extra-acao">Ver projeto e fotos <span aria-hidden="true">→</span></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="item-extra" type="button" data-abrir="aba-curie" aria-haspopup="dialog">
+                        <span class="item-extra-tipo">Equipe</span>
+                        <span class="item-extra-titulo">Team Curie</span>
+                        <span class="item-extra-desc">Minha participação no Team Curie, com descrição e fotos.</span>
+                        <span class="item-extra-acao">Ver equipe e fotos <span aria-hidden="true">→</span></span>
+                    </button>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 6. PORTFÓLIOS ANTERIORES -->
+        <section id="portfolios-anteriores" class="secao">
+            <header class="secao-cabecalho">
+                <p class="secao-rotulo">04</p>
+                <div class="secao-titulo">
+                    <h2>Portfólios anteriores</h2>
+                    <span class="listras" aria-hidden="true"></span>
+                </div>
+            </header>
+
+            <div class="fitas">
+                <a class="fita" href="https://www.canva.com/design/DAF-K7OlK6w/ZsGsMl5_Ze4navlGEAvqgA/edit" target="_blank" rel="noopener">
+                    <span class="fita-etiqueta">
+                        <span class="fita-ano">1º Ano</span>
+                        <span class="fita-desc">Portfólio do 1º ano, feito no Canva.</span>
+                    </span>
+                    <span class="fita-janela" aria-hidden="true"><i></i><i></i></span>
+                    <span class="fita-acao">Abrir portfólio <span aria-hidden="true">↗</span></span>
+                </a>
+
+                <a class="fita" href="https://sites.google.com/estudante.sesisenai.org.br/iportfolio2ano/in%C3%ADcio" target="_blank" rel="noopener">
+                    <span class="fita-etiqueta">
+                        <span class="fita-ano">2º Ano</span>
+                        <span class="fita-desc">Portfólio do 2º ano, feito no Google Sites.</span>
+                    </span>
+                    <span class="fita-janela" aria-hidden="true"><i></i><i></i></span>
+                    <span class="fita-acao">Abrir portfólio <span aria-hidden="true">↗</span></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 7. CURRÍCULO -->
+        <section id="curriculo" class="secao">
+            <header class="secao-cabecalho">
+                <p class="secao-rotulo">05</p>
+                <div class="secao-titulo">
+                    <h2>Currículo</h2>
+                    <span class="listras" aria-hidden="true"></span>
+                </div>
+            </header>
+
+            <div class="curriculo">
+                <p>Minha formação, experiências, cursos e contatos reunidos em um só documento. Veja aqui mesmo ou abra a versão completa no Google Docs.</p>
+                <div class="curriculo-acoes">
+                    <button class="btn btn-primario" type="button" data-abrir="aba-curriculo" aria-haspopup="dialog">Ver currículo</button>
+                    <a class="btn btn-secundario" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener">Abrir no Google Docs <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-assinatura">Larissa Amorim Kussler</p>
+            <p class="rodape-osd">Fim da transmissão</p>
+            <ul class="redes" aria-label="Redes e contato">
+                <li><a class="rede" href="https://github.com/Lari0216" target="_blank" rel="noopener" aria-label="GitHub" data-rotulo="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></li>
+                <li><a class="rede" href="https://www.linkedin.com/in/larissa-amorim-kussler-7534a0365" target="_blank" rel="noopener" aria-label="LinkedIn" data-rotulo="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+                <li><a class="rede" href="mailto:larissa.amorim0216@gmail.com" aria-label="Enviar e-mail" data-rotulo="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></li>
+                <li><a class="rede" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Currículo" data-rotulo="Currículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg></a></li>
+            </ul>
+        </div>
+        <p class="rodape-copyright">&copy; 2026 Larissa Amorim Kussler · Feito com HTML, CSS e JavaScript</p>
+    </footer>
+
+    <!-- =====================================================
+         ABAS (abrem por cima do site)
+         ===================================================== -->
+
+    <!-- ABA: OLIMPÍADAS E CERTIFICADOS -->
+    <dialog class="aba" id="aba-certificados" aria-labelledby="titulo-certificados">
+        <div class="aba-tela">
+            <header class="aba-topo">
+                <div>
+                    <p class="aba-rotulo">Atividades extras</p>
+                    <h2 class="aba-titulo" id="titulo-certificados">Olimpíadas e Certificados <span class="listras" aria-hidden="true"></span></h2>
+                </div>
+                <button class="aba-fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </header>
+            <div class="aba-corpo">
+                <p class="aba-intro">Certificados de olimpíadas, hackathons e desafios de que participei durante o ensino médio e o curso técnico.</p>
+
+                <div class="certificados">
+                    <!--
+                        COMO ADICIONAR UM CERTIFICADO:
+                        1. Coloque a imagem na pasta "certificados" (ex.: certificados/olimpiada-literatura.jpg).
+                        2. Copie um bloco <article class="certificado"> abaixo.
+                        3. Troque o <div class="certificado-imagem vazio">…</div> por:
+                           <a class="certificado-imagem" href="certificados/NOME.jpg" target="_blank" rel="noopener">
+                               <img src="certificados/NOME.jpg" alt="Certificado da Olimpíada de …" loading="lazy">
+                           </a>
+                    -->
+                    <article class="certificado">
+                        <div class="certificado-imagem vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>Certificado em breve</div>
+                        <div class="certificado-info">
+                            <p class="certificado-meta">[Ano · Instituição]</p>
+                            <h3>Olimpíada de Literatura</h3>
+                            <p>[Breve descrição: fase alcançada, colocação ou medalha.]</p>
+                        </div>
+                    </article>
+
+                    <article class="certificado">
+                        <div class="certificado-imagem vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>Certificado em breve</div>
+                        <div class="certificado-info">
+                            <p class="certificado-meta">[Ano · Instituição]</p>
+                            <h3>Olimpíada de Geografia</h3>
+                            <p>[Breve descrição: fase alcançada, colocação ou medalha.]</p>
+                        </div>
+                    </article>
+
+                    <article class="certificado">
+                        <div class="certificado-imagem vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>Certificado em breve</div>
+                        <div class="certificado-info">
+                            <p class="certificado-meta">[Ano · Instituição]</p>
+                            <h3>Olimpíada de Geopolítica</h3>
+                            <p>[Breve descrição: fase alcançada, colocação ou medalha.]</p>
+                        </div>
+                    </article>
+
+                    <article class="certificado">
+                        <div class="certificado-imagem vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>Certificado em breve</div>
+                        <div class="certificado-info">
+                            <p class="certificado-meta">[Ano · Instituição]</p>
+                            <h3>Hackathon</h3>
+                            <p>[Breve descrição: desafio proposto e solução da equipe.]</p>
+                        </div>
+                    </article>
+
+                    <article class="certificado">
+                        <div class="certificado-imagem vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>Certificado em breve</div>
+                        <div class="certificado-info">
+                            <p class="certificado-meta">[Ano · Instituição]</p>
+                            <h3>Desafio BP</h3>
+                            <p>[Breve descrição: desafio proposto e solução da equipe.]</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ABA: INICIAÇÃO CIENTÍFICA DE HUMANAS -->
+    <dialog class="aba" id="aba-iniciacao" aria-labelledby="titulo-iniciacao">
+        <div class="aba-tela">
+            <header class="aba-topo">
+                <div>
+                    <p class="aba-rotulo">Atividades extras</p>
+                    <h2 class="aba-titulo" id="titulo-iniciacao">Iniciação Científica de Humanas <span class="listras" aria-hidden="true"></span></h2>
+                </div>
+                <button class="aba-fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </header>
+            <div class="aba-corpo">
+                <p class="aba-intro">[Descreva o projeto de iniciação científica: tema da pesquisa, orientador(a), o que você investigou, como foi feito e quais foram os resultados.]</p>
+
+                <h3 class="aba-subtitulo">Fotos</h3>
+                <div class="galeria">
+                    <!-- Para adicionar uma foto: troque o <div class="foto vazio">…</div> por
+                         <a class="foto" href="iniciacao/foto1.jpg" target="_blank" rel="noopener"><img src="iniciacao/foto1.jpg" alt="Descrição da foto" loading="lazy"></a> -->
+                    <div class="foto vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Foto em breve</div>
+                    <div class="foto vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Foto em breve</div>
+                    <div class="foto vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Foto em breve</div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ABA: TEAM CURIE -->
+    <dialog class="aba" id="aba-curie" aria-labelledby="titulo-curie">
+        <div class="aba-tela">
+            <header class="aba-topo">
+                <div>
+                    <p class="aba-rotulo">Atividades extras</p>
+                    <h2 class="aba-titulo" id="titulo-curie">Team Curie <span class="listras" aria-hidden="true"></span></h2>
+                </div>
+                <button class="aba-fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </header>
+            <div class="aba-corpo">
+                <p class="aba-intro">[Descreva o que é o Team Curie, qual foi o seu papel na equipe, o que vocês fizeram e as conquistas.]</p>
+
+                <h3 class="aba-subtitulo">Fotos</h3>
+                <div class="galeria">
+                    <div class="foto vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Foto em breve</div>
+                    <div class="foto vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Foto em breve</div>
+                    <div class="foto vazio"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 7"/></svg>Foto em breve</div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ABA: CURRÍCULO -->
+    <dialog class="aba" id="aba-curriculo" aria-labelledby="titulo-curriculo">
+        <div class="aba-tela">
+            <header class="aba-topo">
+                <div>
+                    <p class="aba-rotulo">Currículo</p>
+                    <h2 class="aba-titulo" id="titulo-curriculo">Larissa Amorim Kussler <span class="listras" aria-hidden="true"></span></h2>
+                </div>
+                <button class="aba-fechar" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </header>
+            <div class="aba-corpo">
+                <div class="curriculo-embed">
+                    <!-- O endereço é colocado pelo script.js só quando a aba abre (a página carrega mais rápido) -->
+                    <iframe data-src="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/preview" title="Currículo de Larissa Amorim Kussler"></iframe>
+                </div>
+                <div class="aba-acoes">
+                    <a class="btn btn-primario" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener">Abrir currículo completo <span aria-hidden="true">↗</span></a>
+                    <p class="aba-nota">Não apareceu? Abra pelo botão ao lado.</p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Único arquivo JavaScript do site -->
+    <script src="script.js"></script>
+</body>
+</html>

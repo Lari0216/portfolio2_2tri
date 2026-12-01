@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linguagens | Portfólio Escolar</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Abertura: TV ligando (1ª visita) ou troca de canal (outras páginas); lembra se o VHS está desligado -->
+    <script>
+        (function () {
+            var h = document.documentElement, vhs = true, viu = false;
+            try { vhs = localStorage.getItem("vhs") !== "off"; } catch (e) {}
+            if (!vhs) h.classList.add("sem-vhs");
+            if (!vhs || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            try { viu = sessionStorage.getItem("tv-ligada") === "sim"; sessionStorage.setItem("tv-ligada", "sim"); } catch (e) {}
+            var c = viu ? "tv-canal" : "tv-ligando";
+            h.classList.add(c);
+            setTimeout(function () { h.classList.remove(c); }, viu ? 700 : 1800);
+        })();
+    </script>
+</head>
+<body>
+
+
+    <!-- HEADER E NAVEGAÇÃO -->
+    <header class="topo">
+        <a class="logo" href="index.html#inicio" aria-label="Voltar para a capa">
+            <span class="logo-rec" aria-hidden="true"></span>
+            <span>Larissa<em>·</em>Portfólio</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-toggle-barras" aria-hidden="true"></span>
+            <span class="sr-only">Abrir menu</span>
+        </button>
+        <nav id="menu-principal" class="menu" aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#sobre-mim">Sobre mim</a></li>
+                <li><a href="index.html#grade">Grade curricular</a></li>
+                <li><a href="index.html#atividades-extras">Atividades extras</a></li>
+                <li><a href="index.html#portfolios-anteriores">Portfólios anteriores</a></li>
+                <li><a href="index.html#curriculo" class="menu-destaque">Currículo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- TÍTULO DA PÁGINA (CABEÇALHO DA MATÉRIA) -->
+        <section id="cabecalho-materia" class="hero-materia">
+            <div class="hero-materia-conteudo">
+                <a class="voltar" href="index.html#grade">◂ Voltar à grade</a>
+                <p class="hero-materia-canal">Ensino Médio · 01</p>
+                <h1>Linguagens e suas Tecnologias</h1>
+                <p>Espaço dedicado a documentar projetos, atividades e aprendizados em Língua Portuguesa, Literatura, Artes e Línguas Estrangeiras, desenvolvendo a comunicação, a criatividade e a expressão crítica.</p>
+            </div>
+        </section>
+
+        <!-- NAVEGAÇÃO DOS TRIMESTRES -->
+        <nav class="trimestres-nav">
+            <button class="btn-trimestre" id="btn-tri-1">1º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-2">2º Trimestre</button>
+            <button class="btn-trimestre" id="btn-tri-3">3º Trimestre</button>
+        </nav>
+
+        <!-- 1º TRIMESTRE -->
+        <section id="trimestre-1" class="secao-trimestre">
+            <h2>1º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item" id="ling1">
+                    <h3>01. Documentário: A Paixão Segundo G.H</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Literatura</span>
+                        <span class="tag">Vídeo</span>
+                        <span class="tag">Análise</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe src="https://www.youtube.com/embed/v1jptYC5Mwo" title="Documentário: A Paixão Segundo G.H" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Nesta atividade, o meu grupo produziu um vídeo para discutir se existe "certo ou errado" na experiência da G.H. Analisamos se o que ela viveu foi uma violação moral ou uma forma de se libertar das regras sociais.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>H4</strong> - Reconhecer a pluralidade de manifestações artísticas e culturais.</p>
+                            <p><strong>H22</strong> - Produzir textos técnicos de acordo com uma estrutura estabelecida.</p>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=v1jptYC5Mwo" class="link-arquivo" target="_blank" rel="noopener">Assistir no YouTube</a>
+                    </div>
+                </article>
+
+                <article class="atividade-item" id="ling2">
+                    <h3>02. Jogos Digitais: Realismo no Brasil</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Gamificação</span>
+                        <span class="tag">Canva</span>
+                        <span class="tag">Literatura</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe src="https://www.canva.com/design/DAHB31eK4C0/IxbRqi24bWV-9AUkbmof2Q/view?embed" title="Jogos digitais sobre o Realismo no Brasil" loading="lazy" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Revisamos as escolas literárias criando jogos no Wordwall. Meu grupo ficou com o Realismo, montando desafios para a turma.</p>
+                        <div class="info-extra">
+                            <strong>Competências e Habilidades:</strong>
+                            <p><strong>H15</strong> - Produzir trabalhos individuais e coletivos, explorando materiais e técnicas artísticas.</p>
+                        </div>
+                        <a href="https://www.canva.com/design/DAHB31eK4C0/IxbRqi24bWV-9AUkbmof2Q/view" class="link-arquivo" target="_blank" rel="noopener">Visualizar no Canva</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2º TRIMESTRE -->
+        <section id="trimestre-2" class="secao-trimestre">
+            <h2>2º Trimestre</h2>
+            
+            <div class="container-atividades">
+                
+                <!-- ATIVIDADE 1 - VÍDEO MANIFESTO -->
+                <article class="atividade-item">
+                    <h3>Vídeo Manifesto: Moda Precária</h3>
+                    
+                    <!-- Incorporação do YouTube (Estética sem bordas arredondadas) -->
+                    <div class="atividade-embed">
+                        <iframe 
+                            src="https://www.youtube.com/embed/qAJnfij0c48" 
+                            title="Vídeo Manifesto - Oswald de Andrade" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na criação de um manifesto digital em vídeo, inspirado nas ideias de Oswald de Andrade. Nosso grupo abordou a moda precária, criticando o consumo excessivo, as tendências das redes sociais e a perda de autenticidade.</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Essa atividade me fez refletir sobre como as redes sociais influenciam nossas escolhas. Gostei de poder expressar essa crítica de forma criativa por meio do vídeo.</p>
+                        
+                        <p class="info-extra">
+                            <strong>Habilidades Desenvolvidas:</strong><br>
+                            • <strong>H3:</strong> Identificar o tema principal, os subtemas e finalidades dos textos.<br>
+                            • <strong>H24:</strong> Produzir textos escritos de domínio acadêmico e educacional.
+                        </p>
+                        
+                        <a href="https://youtu.be/qAJnfij0c48" class="link-arquivo" target="_blank" rel="noopener">Assistir no YouTube</a>
+                    </div>
+                </article>
+
+                <!-- ATIVIDADE 2 - QUE TIPO DE ARTE VOCÊ CONSOME -->
+                <article class="atividade-item">
+                    <div class="conteudo-atividade">
+                        <h3>Que Tipo de Arte Você Consome? (Inglês)</h3>
+
+                        <div class="documento-embed">
+                            <iframe
+                                src="https://docs.google.com/document/d/1FtP0V_lGuus6jWbVueGKtE6-4v4LDFO77QFTT0X_z70/preview"
+                                title="Documento da apresentação de Inglês"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        
+                        <p class="descricao"><strong>Sobre a atividade:</strong> Nessa atividade tive que apresentar, em inglês, minhas preferências artísticas, como artista, livro e música favoritos, explicando por que nos identificamos com eles.</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Gostei da atividade porque pude falar sobre coisas que gosto enquanto pratiquei inglês. Também achei interessante conhecer melhor os gostos dos colegas.</p>
+                        
+                        <p class="info-extra">
+                            <strong>Habilidades Desenvolvidas:</strong><br>
+                            • <strong>H25:</strong> Interpretar textos em Língua Estrangeira Moderna.
+                        </p>
+                        
+                        <a href="https://docs.google.com/document/d/1FtP0V_lGuus6jWbVueGKtE6-4v4LDFO77QFTT0X_z70/edit?usp=sharing" class="link-arquivo" target="_blank" rel="noopener">Visualizar Documento da Apresentação</a>
+                    </div>
+                </article>
+
+                <!-- ATIVIDADE 3 - REDAÇÃO -->
+                <article class="atividade-item">
+                    <!-- Imagem da nota enviada -->
+                    <img class="imagem-nota" src="nota-redacao.svg" alt="Nota da Redação: 720 de 1000">
+                    <div class="conteudo-atividade">
+                        <h3>Redação ENEM</h3>
+                        
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na produção de uma redação no estilo ENEM, seguindo uma estrutura estabelecida e abordando o tema dos perigos do autodiagnóstico de transtornos mentais nas redes sociais no Brasil.</p>
+                        
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Pude praticar minha escrita e melhorar minha capacidade de organizar ideias seguindo a estrutura da redação do ENEM.</p>
+                        
+                        <p class="info-extra">
+                            <strong>Habilidades Desenvolvidas:</strong><br>
+                            • <strong>H22:</strong> Produzir textos técnicos de acordo com uma estrutura estabelecida.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 3º TRIMESTRE -->
+        <section id="trimestre-3" class="secao-trimestre">
+            <h2>3º Trimestre</h2>
+            <div class="container-atividades">
+                <article class="atividade-item" id="ling5">
+                    <h3>01. Redação ENEM</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Redação</span>
+                        <span class="tag">ENEM</span>
+                        <span class="tag">Educação Digital</span>
+                    </div>
+
+                    <img class="imagem-nota" src="nota-redacao-3tri.png" alt="Nota da redação do 3º trimestre: 880" loading="lazy">
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na produção de uma redação no estilo ENEM, seguindo uma estrutura estabelecida e abordando o tema “Desafios para a efetivação da proteção de crianças e adolescentes no ambiente digital brasileiro”.</p>
+
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> Pude praticar minha escrita e melhorar minha capacidade de organizar ideias seguindo a estrutura da redação do ENEM.</p>
+
+                        <div class="info-extra">
+                            <strong>Habilidades:</strong>
+                            <p><strong>C4</strong> - Produzir textos orais e escritos, utilizando-os como meio de acesso e permanência no mundo do trabalho, respondendo aos diferentes propósitos da comunicação.</p>
+                            <p><strong>H22</strong> - Produzir textos técnicos de acordo com uma estrutura estabelecida.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="atividade-item" id="ling6">
+                    <h3>02. Literatura, Música e Ditadura Militar</h3>
+                    <div class="tags" aria-label="Categorias da atividade">
+                        <span class="tag">Literatura</span>
+                        <span class="tag">Narrativa Interativa</span>
+                        <span class="tag">Secos e Molhados</span>
+                    </div>
+
+                    <div class="atividade-embed">
+                        <iframe src="https://lorenzokborges.github.io/literaturaweb-atv-linguagens/" title="Narrativa investigativa interativa sobre a ditadura militar" loading="lazy" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="conteudo-atividade">
+                        <p class="descricao"><strong>Sobre a atividade:</strong> A atividade consistiu na criação de uma narrativa investigativa interativa em formato de site, inspirada no álbum de 1973 da banda Secos &amp; Molhados e no contexto histórico da ditadura militar brasileira. O projeto integrou literatura, música, história e tecnologia, utilizando personagens, pistas, caminhos alternativos e diferentes finais para construir uma experiência de leitura não linear.</p>
+
+                        <p class="descricao"><strong>Crítica Pessoal:</strong> O desenvolvimento do projeto permitiu explorar a relação entre literatura, música e tecnologia de uma maneira criativa e interativa.</p>
+
+                        <div class="info-extra">
+                            <strong>Habilidades:</strong>
+                            <p><strong>C3</strong> - Articular aspectos das identidades em textos e manifestações artísticas e culturais, considerando as práticas sociais e as linguagens utilizadas.</p>
+                            <p><strong>H15</strong> - Produzir trabalhos individuais e coletivos, explorando materiais e técnicas ligados ao universo das composições artísticas e de práticas corporais.</p>
+                        </div>
+
+                        <a href="https://lorenzokborges.github.io/literaturaweb-atv-linguagens/" class="link-arquivo" target="_blank" rel="noopener">Abrir narrativa interativa em nova aba</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-assinatura">Larissa Amorim Kussler</p>
+            <p class="rodape-osd">Fim da transmissão</p>
+            <ul class="redes" aria-label="Redes e contato">
+                <li><a class="rede" href="https://github.com/Lari0216" target="_blank" rel="noopener" aria-label="GitHub" data-rotulo="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a></li>
+                <li><a class="rede" href="https://www.linkedin.com/in/larissa-amorim-kussler-7534a0365" target="_blank" rel="noopener" aria-label="LinkedIn" data-rotulo="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+                <li><a class="rede" href="mailto:larissa.amorim0216@gmail.com" aria-label="Enviar e-mail" data-rotulo="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></li>
+                <li><a class="rede" href="https://docs.google.com/document/d/1P8xuF83ZboR7vDUROcXsbLN3CqICOxFwgbkP_Z6dxuk/edit?tab=t.0" target="_blank" rel="noopener" aria-label="Currículo" data-rotulo="Currículo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8Z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg></a></li>
+            </ul>
+        </div>
+        <p class="rodape-copyright">&copy; 2026 Larissa Amorim Kussler · Feito com HTML, CSS e JavaScript</p>
+    </footer>
+
+    <!-- Arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

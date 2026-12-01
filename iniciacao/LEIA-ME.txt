@@ -1,0 +1,2 @@
+Coloque aqui as fotos da Iniciação Científica (ex.: foto1.jpg).
+No index.html, troque cada <div class="foto vazio">...</div> por <a class="foto" href="iniciacao/foto1.jpg" target="_blank" rel="noopener"><img src="iniciacao/foto1.jpg" alt="..." loading="lazy"></a>
