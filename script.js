@@ -118,8 +118,19 @@ document.addEventListener("DOMContentLoaded", () => {
                 aba.querySelectorAll("iframe[data-src]").forEach((quadro) => {
                     if (!quadro.src) quadro.src = quadro.dataset.src;
                 });
-                aba.showModal();
-                html.classList.add("aba-aberta");
+
+                const atividadeExtra = botao.classList.contains("item-extra");
+                if (atividadeExtra && !semMovimento && !html.classList.contains("sem-vhs")) {
+                    html.classList.add("tv-canal");
+                    setTimeout(() => {
+                        aba.showModal();
+                        html.classList.add("aba-aberta");
+                    }, 180);
+                    setTimeout(() => html.classList.remove("tv-canal"), 700);
+                } else {
+                    aba.showModal();
+                    html.classList.add("aba-aberta");
+                }
             });
         });
 
